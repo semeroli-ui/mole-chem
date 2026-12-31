@@ -1,0 +1,30 @@
+name = "mole-chem"
+main = "src/worker/index.ts"
+compatibility_date = "2026-12-01"
+compatibility_flags = ["nodejs_compat"]
+
+# 前端构建产物（Vite build → dist）由 Workers 静态资源托管
+[assets]
+directory = "./dist"
+binding = "ASSETS"
+not_found_handling = "single-page-application"
+run_worker_first = true
+
+# 管理员初始账号由 db/seed.sql 写入（admin / Mole@2026），首次登录后请立即在后台改密码
+# 本地开发：wrangler dev 会用本地模拟的 D1 / KV / R2，无需登录 Cloudflare。
+# 部署前：npm run db:remote 初始化线上库，然后 npm run deploy。
+[[d1_databases]]
+binding = "DB"
+database_name = "mole-chem-db"
+database_id = "836f9e6d-388d-4653-984e-9c288d78d30f"
+
+# KV：保存登录会话（binding 名固定为 SESSIONS，Worker 代码通过 env.SESSIONS 访问）
+# 命名空间：mole-chem-sessions
+[[kv_namespaces]]
+binding = "SESSIONS"
+id = "b22d16f0110742b3bd42f0b136029f2d"
+
+# R2：题目配图等资源
+[[r2_buckets]]
+binding = "BUCKET"
+bucket_name = "mole-chem-assets"

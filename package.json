@@ -1,0 +1,38 @@
+{
+  "name": "mole-chem",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "icons": "node scripts/gen-icons.mjs",
+    "preview": "wrangler dev",
+    "deploy": "npm run build && wrangler deploy",
+    "db:local": "wrangler d1 execute mole-chem-db --local --file=./db/schema.sql && wrangler d1 execute mole-chem-db --local --file=./db/seed.sql",
+    "db:remote": "wrangler d1 execute mole-chem-db --remote --file=./db/schema.sql && wrangler d1 execute mole-chem-db --remote --file=./db/seed.sql"
+  },
+  "dependencies": {
+    "@fontsource-variable/geist": "^6.0.1",
+    "@fontsource-variable/geist-mono": "^6.0.1",
+    "@phosphor-icons/react": "^2.1.10",
+    "hono": "^5.0.6",
+    "katex": "^0.19.5",
+    "motion": "^15.0.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router-dom": "^7.18.8"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261227.1",
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "sharp": "^0.35.5",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6",
+    "wrangler": "^4.177.0"
+  }
+}

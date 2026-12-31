@@ -1,0 +1,17 @@
+{
+  "name": "摩尔 · 化学知识点题库",
+  "short_name": "摩尔化学",
+  "description": "以高中化学知识点为纲的刷题、错题解析与掌握度追踪工具。",
+  "start_url": "/?utm_source=pwa",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#050806",
+  "theme_color": "#050806",
+  "lang": "zh-CN",
+  "icons": [
+    { "src": "/icons/android-chrome-192x192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/android-chrome-512x512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon-maskable-512x512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

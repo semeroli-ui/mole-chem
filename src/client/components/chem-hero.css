@@ -1,0 +1,736 @@
+/*
+ * 落地页页首：化学实验室暗场 + 玻璃登录面板
+ * 仅作用于页首及页首状态下的顶部导航；该区域固定暗色，不随浅色主题变化
+ */
+
+.chem-hero {
+  position: relative;
+  min-height: 100dvh;
+  padding-top: 64px;
+  overflow: hidden;
+  isolation: isolate;
+  background: #040705;
+  color: #eef4e6;
+}
+
+.chem-hero-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.chem-hero-glow {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(8px);
+}
+
+.chem-hero-glow-a {
+  left: -18vw;
+  top: -24vw;
+  width: 74vw;
+  height: 74vw;
+  background: radial-gradient(circle, rgba(182, 240, 60, 0.22) 0%, rgba(182, 240, 60, 0.05) 38%, transparent 70%);
+}
+
+.chem-hero-glow-b {
+  right: -14vw;
+  bottom: -22vw;
+  width: 52vw;
+  height: 52vw;
+  background: radial-gradient(circle, rgba(56, 170, 96, 0.26) 0%, rgba(56, 170, 96, 0.04) 45%, transparent 72%);
+}
+
+.chem-hero-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.chem-hero-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, rgba(182, 240, 60, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(182, 240, 60, 0.05) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse 80% 72% at 42% 44%, #000 18%, transparent 78%);
+  -webkit-mask-image: radial-gradient(ellipse 80% 72% at 42% 44%, #000 18%, transparent 78%);
+}
+
+.chem-hero-vignette {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 50% 48%, transparent 52%, rgba(2, 5, 3, 0.78) 100%),
+    linear-gradient(180deg, rgba(4, 7, 5, 0.6) 0%, transparent 16%, transparent 78%, rgba(4, 7, 5, 0.92) 100%);
+}
+
+.chem-hero-inner {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(340px, 384px);
+  align-items: center;
+  gap: 48px;
+  max-width: 1280px;
+  min-height: calc(100dvh - 64px);
+  margin: 0 auto;
+  padding: 48px 32px 110px;
+}
+
+/* ---------------- 左侧文案 ---------------- */
+.chem-hero-copy {
+  max-width: 660px;
+}
+
+.chem-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border: 1px solid rgba(182, 240, 60, 0.35);
+  background: rgba(182, 240, 60, 0.07);
+  color: #c9ff5c;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  animation: chem-rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.chem-kicker-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #b6f03c;
+  box-shadow: 0 0 10px #b6f03c;
+  animation: chem-pulse 1.8s ease-in-out infinite;
+}
+
+@keyframes chem-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+
+@keyframes chem-rise {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.chem-title {
+  margin: 22px 0 0;
+  font-size: clamp(40px, 5.2vw, 74px);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -0.01em;
+  animation: chem-rise 0.8s 0.05s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.chem-title span {
+  color: #c6ff4a;
+  text-shadow: 0 0 42px rgba(182, 240, 60, 0.38);
+}
+
+.chem-sub {
+  max-width: 54ch;
+  margin: 22px 0 0;
+  color: #9fb098;
+  font-size: 15px;
+  line-height: 1.85;
+  animation: chem-rise 0.8s 0.12s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.chem-stats {
+  display: flex;
+  gap: 32px;
+  margin-top: 30px;
+  animation: chem-rise 0.8s 0.18s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.chem-stat {
+  display: flex;
+  align-items: baseline;
+  gap: 7px;
+}
+
+.chem-stat b {
+  font-family: var(--font-mono);
+  font-size: 28px;
+  font-weight: 700;
+  color: #eef4e6;
+  line-height: 1;
+}
+
+.chem-stat span {
+  color: #8d9c88;
+  font-size: 12px;
+}
+
+.chem-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 30px;
+  animation: chem-rise 0.8s 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.chem-cta-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 46px;
+  padding: 0 22px;
+  background: #b6f03c;
+  color: #0b1400;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+  box-shadow: 0 12px 32px -10px rgba(182, 240, 60, 0.55);
+  transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.chem-cta-primary:hover {
+  background: #c9ff5c;
+  transform: translateY(-1px);
+  box-shadow: 0 16px 38px -10px rgba(182, 240, 60, 0.65);
+}
+
+.chem-cta-ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 46px;
+  padding: 0 18px;
+  border: 1px solid rgba(238, 244, 230, 0.18);
+  color: #dbe6d2;
+  font-size: 14px;
+  text-decoration: none;
+  transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease;
+}
+
+.chem-cta-ghost:hover {
+  border-color: rgba(182, 240, 60, 0.55);
+  color: #c6ff4a;
+  background: rgba(182, 240, 60, 0.05);
+}
+
+.chem-reactions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 34px;
+  animation: chem-rise 0.8s 0.3s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.chem-reactions span {
+  padding: 5px 9px;
+  border: 1px solid rgba(182, 240, 60, 0.14);
+  background: rgba(255, 255, 255, 0.02);
+  color: #93a78c;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+/* ---------------- 登录卡片 ---------------- */
+.chem-auth-card {
+  position: relative;
+  justify-self: end;
+  width: 100%;
+  max-width: 384px;
+  border: 1px solid rgba(182, 240, 60, 0.22);
+  background: linear-gradient(180deg, rgba(17, 27, 19, 0.9) 0%, rgba(8, 14, 10, 0.94) 100%);
+  box-shadow:
+    0 34px 90px -24px rgba(0, 0, 0, 0.85),
+    0 0 0 1px rgba(0, 0, 0, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.07);
+  backdrop-filter: blur(18px) saturate(1.2);
+  -webkit-backdrop-filter: blur(18px) saturate(1.2);
+  animation: cac-card-in 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes cac-card-in {
+  from { opacity: 0; transform: translate3d(24px, 16px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+.cac-corner {
+  position: absolute;
+  width: 11px;
+  height: 11px;
+  pointer-events: none;
+}
+
+.cac-corner-tl {
+  top: -1px;
+  left: -1px;
+  border-top: 2px solid #b6f03c;
+  border-left: 2px solid #b6f03c;
+}
+
+.cac-corner-tr {
+  top: -1px;
+  right: -1px;
+  border-top: 2px solid #b6f03c;
+  border-right: 2px solid #b6f03c;
+}
+
+.cac-corner-bl {
+  bottom: -1px;
+  left: -1px;
+  border-bottom: 2px solid #b6f03c;
+  border-left: 2px solid #b6f03c;
+}
+
+.cac-corner-br {
+  right: -1px;
+  bottom: -1px;
+  border-right: 2px solid #b6f03c;
+  border-bottom: 2px solid #b6f03c;
+}
+
+.cac-body {
+  padding: 28px 26px 24px;
+}
+
+.cac-stagger {
+  animation: cac-item-in 0.62s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: calc(var(--i, 0) * 66ms + 160ms);
+}
+
+@keyframes cac-item-in {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.cac-brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #c6ff4a;
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.cac-title {
+  margin: 16px 0 0;
+  color: #f2f8ec;
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: 0.01em;
+}
+
+.cac-desc {
+  margin: 7px 0 0;
+  color: #8d9c88;
+  font-size: 12.5px;
+  line-height: 1.6;
+}
+
+.cac-field {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 44px;
+  margin-top: 12px;
+  padding: 0 12px;
+  border: 1px solid rgba(238, 244, 230, 0.14);
+  background: rgba(255, 255, 255, 0.03);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.cac-field:focus-within {
+  border-color: #b6f03c;
+  background: rgba(182, 240, 60, 0.04);
+  box-shadow: 0 0 0 3px rgba(182, 240, 60, 0.12);
+}
+
+.cac-icon {
+  flex: none;
+  color: #7f927a;
+}
+
+.cac-input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: #eef4e6;
+  font-size: 13.5px;
+}
+
+.cac-input::placeholder {
+  color: #667861;
+}
+
+.cac-agree {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin-top: 14px;
+  color: #93a78c;
+  font-size: 11.5px;
+  line-height: 1.55;
+  cursor: pointer;
+}
+
+.cac-checkbox {
+  width: 15px;
+  height: 15px;
+  margin: 1px 0 0;
+  flex: none;
+  accent-color: #b6f03c;
+  cursor: pointer;
+}
+
+.cac-terms {
+  margin: 0 2px;
+  color: #c6ff4a;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.cac-terms:hover {
+  color: #e2ff9a;
+}
+
+.cac-error {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  margin-top: 11px;
+  padding: 8px 10px;
+  border: 1px solid rgba(255, 107, 107, 0.32);
+  background: rgba(255, 107, 107, 0.09);
+  color: #ffb3b3;
+  font-size: 11.5px;
+  line-height: 1.45;
+}
+
+.cac-error svg {
+  margin-top: 1px;
+  flex: none;
+}
+
+.cac-submit {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  height: 46px;
+  margin-top: 14px;
+  overflow: hidden;
+  border: 0;
+  background: linear-gradient(100deg, #d6ff66 0%, #b6f03c 48%, #8fdc23 100%);
+  color: #0b1400;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: 0 10px 26px -10px rgba(182, 240, 60, 0.55);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+
+.cac-submit:hover:not(:disabled) {
+  transform: translateY(-1px);
+  filter: brightness(1.05);
+  box-shadow: 0 14px 30px -10px rgba(182, 240, 60, 0.65);
+}
+
+.cac-submit:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.cac-submit:disabled {
+  opacity: 0.38;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.cac-submit-sheen {
+  position: absolute;
+  top: -40%;
+  left: -60%;
+  width: 42%;
+  height: 180%;
+  transform: rotate(22deg);
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.36) 50%, rgba(255, 255, 255, 0) 100%);
+  animation: cac-sheen 4.2s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes cac-sheen {
+  0%, 62% { left: -60%; }
+  100% { left: 130%; }
+}
+
+.cac-hint {
+  margin: 9px 0 0;
+  text-align: center;
+  color: #7f927a;
+  font-size: 11px;
+}
+
+.cac-foot {
+  margin-top: 14px;
+  text-align: center;
+  color: #8d9c88;
+  font-size: 12px;
+}
+
+.cac-link,
+.cac-link-btn {
+  color: #c6ff4a;
+  font-weight: 600;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.cac-link:hover,
+.cac-link-btn:hover {
+  color: #e2ff9a;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.cac-link-btn {
+  padding: 0;
+  border: 0;
+  background: none;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+/* ---------------- 底部信息条 ---------------- */
+.chem-hero-bar {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 32px;
+  border-top: 1px solid rgba(182, 240, 60, 0.12);
+  background: linear-gradient(180deg, rgba(4, 7, 5, 0.25), rgba(4, 7, 5, 0.88));
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: #8d9c88;
+  font-size: 12px;
+}
+
+.chb-left,
+.chb-right {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.chb-title {
+  color: #dbe6d2;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+.chb-divider {
+  width: 1px;
+  height: 15px;
+  background: rgba(238, 244, 230, 0.16);
+}
+
+.chb-desc {
+  color: #8d9c88;
+}
+
+.chb-stat {
+  white-space: nowrap;
+}
+
+.chb-stat b {
+  color: #c6ff4a;
+  font-family: var(--font-mono);
+  font-size: 14px;
+}
+
+.chb-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 11px;
+  border: 1px solid rgba(182, 240, 60, 0.32);
+  color: #c6ff4a;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.chb-more:hover {
+  background: rgba(182, 240, 60, 0.12);
+  transform: translateY(-1px);
+}
+
+/* ---------------- 页首状态下的顶部导航 ---------------- */
+.hero-header {
+  background: rgba(5, 8, 6, 0.5);
+  border-color: rgba(182, 240, 60, 0.14);
+  backdrop-filter: blur(14px) saturate(1.2);
+  -webkit-backdrop-filter: blur(14px) saturate(1.2);
+}
+
+.hero-header .hero-nav-brand,
+.hero-header .hero-nav-link,
+.hero-header .hero-nav-login {
+  color: #e6f0dd;
+}
+
+.hero-header .hero-nav-sub {
+  color: #8fa389;
+}
+
+.hero-header .hero-nav-link:hover,
+.hero-header .hero-nav-login:hover {
+  color: #c6ff4a;
+}
+
+.hero-header .hero-nav-cta {
+  background: #b6f03c;
+  color: #0b1400;
+}
+
+.hero-header .hero-nav-cta:hover {
+  background: #c9ff5c;
+}
+
+/* ---------------- 响应式 ---------------- */
+@media (max-width: 1023px) {
+  .chem-hero {
+    min-height: 0;
+  }
+
+  .chem-hero-inner {
+    grid-template-columns: 1fr;
+    min-height: 0;
+    gap: 26px;
+    padding: 28px 18px 22px;
+  }
+
+  .chem-hero-copy {
+    max-width: 560px;
+    margin: 0 auto;
+    width: 100%;
+  }
+
+  .chem-title {
+    font-size: clamp(34px, 8.4vw, 48px);
+  }
+
+  .chem-auth-card {
+    justify-self: center;
+    max-width: 440px;
+  }
+
+  .chem-hero-bar {
+    position: static;
+    padding: 11px 18px;
+  }
+
+  .chb-desc,
+  .chb-divider,
+  .chb-stat {
+    display: none;
+  }
+}
+
+@media (max-width: 639px) {
+  .chem-hero {
+    padding-top: 60px;
+  }
+
+  .chem-kicker {
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    padding: 5px 9px;
+  }
+
+  .chem-sub {
+    margin-top: 16px;
+    font-size: 13.5px;
+    line-height: 1.75;
+  }
+
+  .chem-stats {
+    gap: 22px;
+    margin-top: 22px;
+  }
+
+  .chem-stat b {
+    font-size: 23px;
+  }
+
+  .chem-cta-row {
+    margin-top: 22px;
+  }
+
+  .chem-reactions {
+    display: none;
+  }
+
+  .cac-body {
+    padding: 22px 18px 18px;
+  }
+
+  .cac-title {
+    margin-top: 12px;
+    font-size: 23px;
+  }
+
+  .cac-field {
+    height: 42px;
+    margin-top: 10px;
+  }
+
+  .cac-submit {
+    height: 44px;
+  }
+
+  .chem-hero-bar {
+    padding: 9px 14px;
+  }
+
+  .chb-title {
+    font-size: 12px;
+    white-space: normal;
+  }
+}
+
+/* ---------------- 减少动态效果 ---------------- */
+@media (prefers-reduced-motion: reduce) {
+  .chem-kicker,
+  .chem-kicker-dot,
+  .chem-title,
+  .chem-sub,
+  .chem-stats,
+  .chem-cta-row,
+  .chem-reactions,
+  .chem-auth-card,
+  .cac-stagger,
+  .cac-submit-sheen {
+    animation: none !important;
+  }
+}

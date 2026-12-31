@@ -1,0 +1,202 @@
+@import "tailwindcss";
+@import "@fontsource-variable/geist";
+@import "@fontsource-variable/geist-mono";
+
+/*
+  设计语言：化学实验室 · 暗黑试剂台（默认）
+  新增：浅色主题可切换，通过 <html data-theme="light|dark"> 控制
+  - 单一强调色：暗色 #b6f03c（试剂荧光绿）/ 浅色 #4c7a00
+  - 全站直角体系 + 玻璃仪器质感
+  - 数字与公式使用等宽字体 Geist Mono
+*/
+
+/* ---------- 暗色主题（默认） ---------- */
+:root,
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --theme-ink: #050806;
+  --theme-panel: #0a0f0c;
+  --theme-panel2: #101812;
+  --theme-fg: #eef4e6;
+  --theme-dim: #8d9c88;
+  --theme-line: #1a261c;
+  --theme-line2: #27382b;
+  --theme-accent: #b6f03c;
+  --theme-accent-hover: #c9ff5c;
+  --theme-on-accent: #0b1400;
+  --theme-danger: #ff6b6b;
+  --theme-danger-soft: #ff9c9c;
+  --theme-grid-line: rgba(190, 255, 90, 0.045);
+  --theme-skeleton: #111a13;
+  --theme-skeleton-shine: rgba(200, 255, 140, 0.06);
+  --theme-scroll-track: #080d0a;
+  --theme-scroll-thumb: #24362a;
+  --theme-selection: rgba(182, 240, 60, 0.25);
+  --theme-glow: rgba(182, 240, 60, 0.45);
+  --theme-canvas-soft: rgba(210, 255, 160, 0.065);
+  --theme-canvas-vector: rgba(238, 244, 230, 0.55);
+}
+
+/* ---------- 浅色主题 ---------- */
+html[data-theme="light"] {
+  color-scheme: light;
+  --theme-ink: #f3f5ee;
+  --theme-panel: #ffffff;
+  --theme-panel2: #e9eee2;
+  --theme-fg: #14200f;
+  --theme-dim: #5a6a55;
+  --theme-line: #dde4d5;
+  --theme-line2: #c2cdb8;
+  --theme-accent: #4c7a00;
+  --theme-accent-hover: #3d6300;
+  --theme-on-accent: #ffffff;
+  --theme-danger: #c0392b;
+  --theme-danger-soft: #a32016;
+  --theme-grid-line: rgba(30, 60, 20, 0.06);
+  --theme-skeleton: #e4eadd;
+  --theme-skeleton-shine: rgba(255, 255, 255, 0.55);
+  --theme-scroll-track: #e9eee3;
+  --theme-scroll-thumb: #b9c6af;
+  --theme-selection: rgba(76, 122, 0, 0.18);
+  --theme-glow: rgba(76, 122, 0, 0.25);
+  --theme-canvas-soft: rgba(20, 32, 15, 0.08);
+  --theme-canvas-vector: rgba(20, 32, 15, 0.5);
+}
+
+@theme inline {
+  --color-ink: var(--theme-ink);
+  --color-panel: var(--theme-panel);
+  --color-panel2: var(--theme-panel2);
+  --color-fg: var(--theme-fg);
+  --color-dim: var(--theme-dim);
+  --color-line: var(--theme-line);
+  --color-line2: var(--theme-line2);
+  --color-accent: var(--theme-accent);
+  --color-accent-hover: var(--theme-accent-hover);
+  --color-on-accent: var(--theme-on-accent);
+  --color-danger: var(--theme-danger);
+  --color-danger-soft: var(--theme-danger-soft);
+
+  --font-sans: "Geist Variable", "PingFang SC", "Microsoft YaHei", "Noto Sans SC", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Geist Mono Variable", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--theme-ink);
+  color: var(--theme-fg);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+::selection {
+  background: var(--theme-selection);
+  color: var(--theme-fg);
+}
+
+/* 细网格背景（仪器图纸感） */
+.lab-grid {
+  background-image:
+    linear-gradient(to right, var(--theme-grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--theme-grid-line) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.lab-grid-fade {
+  mask-image: radial-gradient(ellipse 80% 70% at 50% 40%, #000 30%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 40%, #000 30%, transparent 100%);
+}
+
+/* 面板 */
+.panel {
+  background: var(--theme-panel);
+  border: 1px solid var(--theme-line);
+}
+
+.panel-hover:hover {
+  border-color: var(--theme-accent);
+}
+
+/* 强调色文本微光 */
+.accent-glow {
+  text-shadow: 0 0 24px var(--theme-glow);
+}
+
+/* 焦点可见性（a11y） */
+:focus-visible {
+  outline: 2px solid var(--theme-accent);
+  outline-offset: 2px;
+}
+
+/* 滚动条 */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--theme-scroll-track);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--theme-scroll-thumb);
+  border: 2px solid var(--theme-scroll-track);
+}
+
+/* 选项点击的按压反馈 */
+.press:active {
+  transform: translateY(1px) scale(0.995);
+}
+
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+.pulse-dot {
+  animation: pulse-dot 1.8s ease-in-out infinite;
+}
+
+@keyframes sweep {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(100%); }
+}
+.skeleton {
+  position: relative;
+  overflow: hidden;
+  background: var(--theme-skeleton);
+}
+.skeleton::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, var(--theme-skeleton-shine), transparent);
+  animation: sweep 1.4s linear infinite;
+}
+
+/* KaTeX 公式融入明暗主题：继承正文颜色，避免暗黑背景下公式发黑 */
+.katex {
+  color: inherit;
+  font-size: 1.04em;
+  white-space: normal;
+}
+.katex-display {
+  margin: 0.45em 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+.math-formula .katex {
+  font-size: 1.06em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
