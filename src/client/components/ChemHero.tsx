@@ -3,6 +3,7 @@ import { Link, useNavigate } from 'react-router-dom'
 import { ArrowDown, ArrowRight, LockKey, User, WarningCircle } from '@phosphor-icons/react'
 import Logo from './Logo'
 import MoleculeCanvas from './MoleculeCanvas'
+import './chem-hero.css'
 import { apiPost, type User as ApiUser } from '../lib/api'
 import { useAuth } from '../lib/auth'
 
