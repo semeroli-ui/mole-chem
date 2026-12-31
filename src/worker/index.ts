@@ -6,6 +6,22 @@ import admin, { files } from './routes/admin'
 
 const app = new Hono<AppEnv>()
 
+// 强制 HTTPS：自定义域名（如 aichemistry.de5.net）通过 CNAME 接入时，CF 不一定自动把
+// http:// 跳到 https://，浏览器会显示「不安全」。在 Worker 层做 301/308 兜底，本地开发跳过。
+// 同时给非本地响应加 HSTS，告诉浏览器以后直接走 HTTPS。
+app.use('*', async (c, next) => {
+  const url = new URL(c.req.url)
+  const host = url.hostname
+  const isLocal = host === 'localhost' || host === '127.0.0.1' || host === '0.0.0.0' || host.endsWith('.local')
+  if (url.protocol === 'http:' && !isLocal) {
+    url.protocol = 'https:'
+    const status = c.req.method === 'GET' || c.req.method === 'HEAD' ? 301 : 308
+    return c.redirect(url.toString(), status)
+  }
+  await next()
+  if (!isLocal) c.header('Strict-Transport-Security', 'max-age=15552000')
+})
+
 app.route('/api/auth', auth)
 
 // 落地页公开数据（无需登录）

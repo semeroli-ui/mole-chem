@@ -5,6 +5,8 @@
 - 技术栈：Cloudflare Workers + Hono（API）+ D1（数据）+ KV（会话）+ R2（图片资源）+ Vite + React 19 + Tailwind CSS v4
 - 设计语言：暗黑实验室 · 锥形瓶荧光绿，主色 `#b6f03c`，全直角体系，元素符号与公式使用 Geist Mono
 - 双主题：暗黑（默认，`#0b1410` 底 + `#111c16` 面板 + 荧光绿 `#b6f03c` 强调色）/ 浅色（强调色 `#3f7a00`），右上角太阳 / 月亮按钮切换，选择记在 localStorage（`mole-theme`），首屏无闪烁
+- 全息登录舞台：`/login` 为「悬浮玻璃登录卡 + 向下光锥 + 发光投影基座」的全息投影造型（`login-holo.css`），卡片悬浮、扫描线、上升光点、基座呼吸光晕，暗色 / 浅色主题各自配色
+- 强制 HTTPS：Worker 入口中间件把所有 `http://` 请求 301/308 跳到 `https://`（自定义域名经 CNAME 接入时同样生效），非本地响应附带 HSTS
 - 专属动效：`MoleculeCanvas` 漂浮元素符号、分子键网络、苯环与上升气泡；`ChemHero` 落地页 Hero + 同页登录卡
 - 全套图标：锥形瓶 + 荧光溶液（`scripts/gen-icons.mjs` 用 sharp 生成 16/32/180/192/512/maskable/ico/og-image）
 - 服务联系邮箱：soralabe@foxmail.com（已展示在落地页页脚、隐私政策、服务条款）
@@ -79,7 +81,7 @@ mole-chem/
 ├─ scripts/gen-icons.mjs  # 图标与 og-image 生成脚本（sharp）
 └─ src/
    ├─ worker/             # Cloudflare Worker 后端（Hono）
-   │  ├─ index.ts         # 入口：API 路由 + 静态资源回退
+   │  ├─ index.ts         # 入口：强制 HTTPS 中间件 + API 路由 + 静态资源回退
    │  ├─ types.ts
    │  ├─ lib/crypto.ts    # PBKDF2-SHA256 密码哈希
    │  ├─ lib/session.ts   # KV 会话 + requireAuth / requireAdmin 中间件
@@ -90,7 +92,7 @@ mole-chem/
    └─ client/             # 前端（React）
       ├─ App.tsx          # 路由与权限守卫
       ├─ pages/           # Landing / Login / Register / Practice / Admin / Privacy / Terms
-      ├─ components/      # Logo、MoleculeCanvas、ChemHero、ChangePassword、LegalPage、MathText
+      ├─ components/      # Logo、MoleculeCanvas、ChemHero、login-holo.css（全息登录舞台）、ChangePassword、LegalPage、MathText
       └─ lib/             # api 封装、登录态 Context、主题、化学文本分段
 ```
 
