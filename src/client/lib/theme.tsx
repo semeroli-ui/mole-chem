@@ -40,7 +40,7 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
       // 忽略存储异常
     }
     const meta = document.querySelector('meta[name="theme-color"]')
-    if (meta) meta.setAttribute('content', theme === 'dark' ? '#050806' : '#f1f5ee')
+    if (meta) meta.setAttribute('content', theme === 'dark' ? '#0b1410' : '#f1f5ee')
   }, [theme])
 
   const setTheme = useCallback((t: Theme) => setThemeState(t), [])

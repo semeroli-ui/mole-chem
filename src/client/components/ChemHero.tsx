@@ -3,6 +3,7 @@ import { Link, useNavigate } from 'react-router-dom'
 import { ArrowDown, ArrowRight, LockKey, User, WarningCircle } from '@phosphor-icons/react'
 import Logo from './Logo'
 import MoleculeCanvas from './MoleculeCanvas'
+import MathText from './MathText'
 import './chem-hero.css'
 import { apiPost, type User as ApiUser } from '../lib/api'
 import { useAuth } from '../lib/auth'
@@ -116,7 +117,9 @@ export default function ChemHero({ overview }: Props) {
 
           <div className="chem-reactions" aria-hidden="true">
             {REACTIONS.map((r) => (
-              <span key={r}>{r}</span>
+              <span key={r}>
+                <MathText text={r} />
+              </span>
             ))}
           </div>
         </div>

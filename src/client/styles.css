@@ -14,19 +14,19 @@
 :root,
 html[data-theme="dark"] {
   color-scheme: dark;
-  --theme-ink: #050806;
-  --theme-panel: #0a0f0c;
-  --theme-panel2: #101812;
+  --theme-ink: #0b1410;
+  --theme-panel: #111c16;
+  --theme-panel2: #18271e;
   --theme-fg: #eef4e6;
-  --theme-dim: #8d9c88;
-  --theme-line: #1a261c;
-  --theme-line2: #27382b;
+  --theme-dim: #9fb09a;
+  --theme-line: #24362b;
+  --theme-line2: #365040;
   --theme-accent: #b6f03c;
   --theme-accent-hover: #c9ff5c;
   --theme-on-accent: #0b1400;
   --theme-danger: #ff6b6b;
   --theme-danger-soft: #ff9c9c;
-  --theme-grid-line: rgba(190, 255, 90, 0.045);
+  --theme-grid-line: rgba(190, 255, 90, 0.06);
   --theme-skeleton: #111a13;
   --theme-skeleton-shine: rgba(200, 255, 140, 0.06);
   --theme-scroll-track: #080d0a;
@@ -190,6 +190,26 @@ body {
 }
 .math-formula .katex {
   font-size: 1.06em;
+}
+
+/* 化学式上下标：把 Unicode 上下标字符转成真正的 <sub>/<sup>，字号与基线更清晰 */
+.chem-sub,
+.chem-sup {
+  font-size: 0.72em;
+  line-height: 0;
+  letter-spacing: 0;
+  font-weight: inherit;
+}
+.chem-sub {
+  vertical-align: -0.24em;
+}
+.chem-sup {
+  vertical-align: 0.5em;
+  margin-left: 0.02em;
+}
+/* 角标后紧跟中文或标点时留一点呼吸空间，避免化学式与正文粘连 */
+.chem-sub + .chem-sup {
+  margin-left: 0.04em;
 }
 
 @media (prefers-reduced-motion: reduce) {

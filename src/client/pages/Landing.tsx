@@ -164,13 +164,13 @@ export default function Landing() {
             </p>
             <div className="mt-8 space-y-3 font-mono text-sm">
               <div className="border border-line bg-ink px-4 py-3 text-accent">
-                n = m / M　·　c = n / V
+                <MathText text="n = m / M　·　c = n / V" />
               </div>
               <div className="border border-line bg-ink px-4 py-3 text-fg/80">
-                2Na + 2H₂O = 2NaOH + H₂↑
+                <MathText text="2Na + 2H₂O = 2NaOH + H₂↑" />
               </div>
               <div className="border border-line bg-ink px-4 py-3 text-fg/80">
-                CH₃COOH ⇌ CH₃COO⁻ + H⁺
+                <MathText text="CH₃COOH ⇌ CH₃COO⁻ + H⁺" />
               </div>
             </div>
           </div>
