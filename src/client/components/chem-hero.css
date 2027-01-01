@@ -197,6 +197,7 @@ html[data-theme="dark"] .chem-hero {
   background: var(--ch-frame-bg);
   box-shadow: var(--ch-frame-shadow);
   isolation: isolate;
+  cursor: pointer;
 }
 
 .chem-video-el {

@@ -50,7 +50,7 @@ const PARTICLES: { left: string; delay: string; duration: string; size: number }
 
 /**
  * 落地页页首：实验室动画视频 + 全息投影登录舞台并排，文案横栏压在下方
- * - 视频：静音播放、进入视口才播、播完淡出后从头再来；减少动态效果 / 省流量模式只显示封面
+ * - 视频：静音自动播放、进入视口才播、播完淡出后从头再来；不因系统「减少动画」而停播，点击可暂停/继续；仅省流量模式只显示封面
  * - 登录框与 /login、/register 共用 login-holo.css：悬浮玻璃卡 + 光锥 + 发光基座
  * - 未登录：直接登录（必须先勾选同意隐私政策与服务条款）或去注册
  * - 已登录：显示欢迎信息与进入题库入口
@@ -77,12 +77,12 @@ export default function ChemHero({ overview }: Props) {
   }, [user])
 
   // 动画视频：进入视口才播放；播完淡出后用同一段素材从头再播（不做硬切 loop）
+  // 注意：这是页首主视觉，用户要求自动播放，因此不因系统「减少动画」偏好而停播；想暂停可点击视频
   useEffect(() => {
     const v = videoRef.current
     if (!v) return
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     const conn = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection
-    if (reduce || conn?.saveData) return
+    if (conn?.saveData) return
 
     v.muted = true
     let timer = 0
@@ -118,6 +118,14 @@ export default function ChemHero({ overview }: Props) {
       io.disconnect()
     }
   }, [])
+
+  // 点击视频暂停 / 继续播放
+  function toggleVideo() {
+    const v = videoRef.current
+    if (!v) return
+    if (v.paused) void v.play().catch(() => {})
+    else v.pause()
+  }
 
   async function onSubmit(e: FormEvent) {
     e.preventDefault()
@@ -157,15 +165,16 @@ export default function ChemHero({ overview }: Props) {
         {/* 左：实验室动画视频 */}
         <div className="chem-video">
           <div className="chem-video-frame">
-            <div className="chem-video-clip">
+            <div className="chem-video-clip" onClick={toggleVideo} title="点击暂停 / 继续播放动画">
               <video
                 ref={videoRef}
                 className={`chem-video-el${videoFading ? ' is-fading' : ''}`}
                 src="/media/hero-lab.mp4"
                 poster="/media/hero-lab-poster.jpg"
+                autoPlay
                 muted
                 playsInline
-                preload="metadata"
+                preload="auto"
                 aria-label="化学实验室动画：烧瓶里的化学世界、分子结构与实验仪器"
               />
               <div className="chem-video-shade" aria-hidden="true" />
