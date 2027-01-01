@@ -1,12 +1,14 @@
 /*
- * 落地页页首：明亮实验室（默认浅色）+ 墨绿夜光（暗色）
- * - 右侧登录框是全息投影舞台：造型来自 login-holo.css（.holo-scope / .holo-card / .holo-rays / .holo-emitter），
- *   这里只做尺寸与配色适配
- * - 本文件负责：页首背景、左侧文案、底部信息条、页首状态下的顶部导航
+ * 落地页页首：左侧实验室动画视频 + 右侧文案与全息投影登录舞台
+ * - 浅色为默认（明亮实验室 / 薄荷白），暗色为墨绿夜光，均用 --ch-* 变量切换
+ * - 登录框造型来自 login-holo.css（.holo-scope / .holo-card / .holo-rays / .holo-emitter），这里只做尺寸适配
+ * - 布局用 grid-template-areas：
+ *     桌面： "video copy" / "video holo"   （左视频，右文案 + 全息登录框）
+ *     窄屏： "copy" / "video" / "holo"      （文案 → 视频 → 登录框）
  */
 
 .chem-hero {
-  /* 浅色默认：宽敞明亮的实验室（白 + 薄荷绿 + 淡黄绿光晕） */
+  /* 浅色默认：明亮实验室（白 + 薄荷绿 + 淡黄绿光晕） */
   --ch-fg: #0e2a20;
   --ch-sub: #4b6a5b;
   --ch-mute: #5d7d6d;
@@ -18,37 +20,44 @@
   --ch-chip-bg: rgba(10, 138, 96, 0.07);
   --ch-dot: #0a8a60;
   --ch-dot-glow: rgba(10, 138, 96, 0.5);
+  --ch-lime: #5aa80a;
   --ch-ghost-border: rgba(12, 90, 68, 0.2);
   --ch-ghost-fg: #1c4a3a;
   --ch-ghost-hover-bg: rgba(10, 138, 96, 0.06);
   --ch-reaction-border: rgba(10, 130, 100, 0.16);
-  --ch-reaction-bg: rgba(255, 255, 255, 0.66);
+  --ch-reaction-bg: rgba(255, 255, 255, 0.7);
   --ch-reaction-fg: #4b6a5b;
-  --ch-bar-border: rgba(10, 130, 100, 0.14);
-  --ch-bar-bg: linear-gradient(180deg, rgba(255, 255, 255, 0.55), rgba(244, 252, 248, 0.92));
-  --ch-bar-fg: #5d7d6d;
-  --ch-bar-title: #0e2a20;
-  --ch-divider: rgba(14, 70, 54, 0.16);
-  --ch-more-bg: rgba(10, 138, 96, 0.08);
-  --ch-glow-lime: rgba(168, 224, 84, 0.34);
-  --ch-glow-teal: rgba(56, 198, 168, 0.28);
-  --ch-grid: rgba(12, 95, 68, 0.075);
+  --ch-glow-lime: rgba(168, 224, 84, 0.3);
+  --ch-glow-teal: rgba(56, 198, 168, 0.24);
+  --ch-grid: rgba(12, 95, 68, 0.07);
   --ch-vignette:
-    radial-gradient(ellipse at 50% 48%, transparent 62%, rgba(186, 226, 206, 0.32) 100%),
-    linear-gradient(180deg, rgba(255, 255, 255, 0.55) 0%, transparent 15%, transparent 82%, rgba(226, 244, 234, 0.8) 100%);
+    radial-gradient(ellipse at 50% 46%, transparent 64%, rgba(186, 226, 206, 0.28) 100%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.5) 0%, transparent 14%);
+  --ch-frame-border: rgba(16, 150, 122, 0.42);
+  --ch-frame-bg: #e9f6f1;
+  --ch-frame-shadow:
+    0 30px 70px -34px rgba(6, 90, 70, 0.55),
+    0 10px 24px -14px rgba(10, 100, 78, 0.28);
+  --ch-vchip-bg: rgba(255, 255, 255, 0.84);
+  --ch-vchip-fg: #0a5c46;
+  --ch-vchip-border: rgba(12, 120, 92, 0.2);
+  --ch-vdot: #6fbf1a;
+  --ch-vcorner-glow: drop-shadow(0 0 5px rgba(110, 190, 20, 0.45));
+
   position: relative;
   min-height: 100dvh;
   padding-top: 64px;
   overflow: hidden;
   isolation: isolate;
   background:
-    radial-gradient(64% 58% at 82% 22%, var(--ch-glow-teal) 0%, transparent 68%),
-    radial-gradient(58% 52% at 6% 2%, var(--ch-glow-lime) 0%, transparent 70%),
-    linear-gradient(180deg, #ffffff 0%, #f2fbf6 44%, #e3f3eb 100%);
+    radial-gradient(56% 50% at 14% 4%, var(--ch-glow-lime) 0%, transparent 70%),
+    radial-gradient(58% 54% at 90% 10%, var(--ch-glow-teal) 0%, transparent 68%),
+    radial-gradient(46% 44% at 50% 104%, rgba(56, 198, 168, 0.16), transparent 70%),
+    linear-gradient(180deg, #fcfffd 0%, #eef9f3 46%, #e1f2ea 100%);
   color: var(--ch-fg);
 }
 
-/* 暗色：墨绿夜光，提亮后的实验室夜色 */
+/* 暗色：墨绿夜光 */
 html[data-theme="dark"] .chem-hero {
   --ch-fg: #f1f8ea;
   --ch-sub: #b0c9b8;
@@ -61,27 +70,32 @@ html[data-theme="dark"] .chem-hero {
   --ch-chip-bg: rgba(182, 240, 60, 0.07);
   --ch-dot: #b6f03c;
   --ch-dot-glow: rgba(182, 240, 60, 0.65);
+  --ch-lime: #b6f03c;
   --ch-ghost-border: rgba(238, 244, 230, 0.2);
   --ch-ghost-fg: #dbe6d2;
   --ch-ghost-hover-bg: rgba(182, 240, 60, 0.06);
   --ch-reaction-border: rgba(182, 240, 60, 0.14);
   --ch-reaction-bg: rgba(255, 255, 255, 0.04);
   --ch-reaction-fg: #b9cfbf;
-  --ch-bar-border: rgba(182, 240, 60, 0.16);
-  --ch-bar-bg: linear-gradient(180deg, rgba(14, 34, 27, 0.35), rgba(12, 30, 24, 0.9));
-  --ch-bar-fg: #a3bfae;
-  --ch-bar-title: #eef6e6;
-  --ch-divider: rgba(238, 244, 230, 0.16);
-  --ch-more-bg: rgba(182, 240, 60, 0.12);
   --ch-glow-lime: rgba(182, 240, 60, 0.16);
   --ch-glow-teal: rgba(64, 226, 190, 0.22);
   --ch-grid: rgba(182, 240, 60, 0.075);
   --ch-vignette:
-    radial-gradient(ellipse at 50% 48%, transparent 60%, rgba(6, 20, 15, 0.45) 100%),
-    linear-gradient(180deg, rgba(8, 22, 16, 0.32) 0%, transparent 15%, transparent 80%, rgba(8, 22, 17, 0.72) 100%);
+    radial-gradient(ellipse at 50% 48%, transparent 60%, rgba(6, 20, 15, 0.4) 100%),
+    linear-gradient(180deg, rgba(8, 22, 16, 0.3) 0%, transparent 15%);
+  --ch-frame-border: rgba(130, 255, 220, 0.35);
+  --ch-frame-bg: #103024;
+  --ch-frame-shadow:
+    0 30px 70px -30px rgba(0, 0, 0, 0.65),
+    0 0 42px rgba(60, 226, 190, 0.12);
+  --ch-vchip-bg: rgba(10, 32, 25, 0.72);
+  --ch-vchip-fg: #d8fff1;
+  --ch-vchip-border: rgba(120, 255, 220, 0.25);
+  --ch-vdot: #b6f03c;
+  --ch-vcorner-glow: drop-shadow(0 0 7px rgba(182, 240, 60, 0.55));
   background:
-    radial-gradient(68% 60% at 80% 18%, var(--ch-glow-teal) 0%, transparent 68%),
-    radial-gradient(62% 54% at 6% 2%, var(--ch-glow-lime) 0%, transparent 70%),
+    radial-gradient(56% 50% at 14% 4%, var(--ch-glow-lime) 0%, transparent 70%),
+    radial-gradient(58% 54% at 90% 10%, var(--ch-glow-teal) 0%, transparent 68%),
     linear-gradient(170deg, #1c4133 0%, #17372b 42%, #112a21 78%, #0e221b 100%);
 }
 
@@ -128,8 +142,8 @@ html[data-theme="dark"] .chem-hero {
     linear-gradient(to right, var(--ch-grid) 1px, transparent 1px),
     linear-gradient(to bottom, var(--ch-grid) 1px, transparent 1px);
   background-size: 56px 56px;
-  mask-image: radial-gradient(ellipse 80% 72% at 42% 44%, #000 18%, transparent 78%);
-  -webkit-mask-image: radial-gradient(ellipse 80% 72% at 42% 44%, #000 18%, transparent 78%);
+  mask-image: radial-gradient(ellipse 78% 72% at 50% 42%, #000 16%, transparent 78%);
+  -webkit-mask-image: radial-gradient(ellipse 78% 72% at 50% 42%, #000 16%, transparent 78%);
 }
 
 .chem-hero-vignette {
@@ -138,34 +152,245 @@ html[data-theme="dark"] .chem-hero {
   background: var(--ch-vignette);
 }
 
+/* ---------------- 布局 ---------------- */
 .chem-hero-inner {
   position: relative;
   z-index: 1;
   display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(340px, 384px);
+  grid-template-columns: minmax(0, 1.08fr) minmax(392px, 440px);
+  grid-template-areas:
+    "video copy"
+    "video holo";
   align-items: center;
-  gap: 48px;
-  max-width: 1280px;
+  align-content: center;
+  column-gap: 44px;
+  max-width: 1320px;
   min-height: calc(100dvh - 64px);
   margin: 0 auto;
-  padding: 44px 32px 104px;
+  padding: 20px 32px 22px;
 }
 
-/* ---------------- 左侧文案 ---------------- */
+/* ---------------- 左：实验室动画视频 ---------------- */
+.chem-video {
+  grid-area: video;
+  align-self: center;
+  min-width: 0;
+  width: 100%;
+}
+
+.chem-video-frame {
+  position: relative;
+}
+
+.chem-video-clip {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 16 / 10;
+  border: 1px solid var(--ch-frame-border);
+  background: var(--ch-frame-bg);
+  box-shadow: var(--ch-frame-shadow);
+  isolation: isolate;
+}
+
+.chem-video-el {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: opacity 0.62s ease;
+}
+
+.chem-video-el.is-fading {
+  opacity: 0;
+}
+
+.chem-video-shade {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, rgba(5, 40, 30, 0.2) 0%, rgba(5, 40, 30, 0) 26%),
+    linear-gradient(0deg, rgba(4, 38, 28, 0.62) 0%, rgba(4, 38, 28, 0.22) 22%, rgba(4, 38, 28, 0) 48%);
+}
+
+.chem-video-chip {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 10px;
+  border: 1px solid var(--ch-vchip-border);
+  background: var(--ch-vchip-bg);
+  color: var(--ch-vchip-fg);
+  font-size: 10px;
+  line-height: 1;
+  letter-spacing: 0.16em;
+  white-space: nowrap;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+.chem-video-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--ch-vdot);
+  box-shadow: 0 0 8px var(--ch-vdot);
+  animation: chem-pulse 1.8s ease-in-out infinite;
+}
+
+.chem-video-caption {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 16px 18px 14px;
+  color: #ffffff;
+}
+
+.chem-vc-text {
+  min-width: 0;
+}
+
+.chem-vc-title {
+  display: block;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-shadow: 0 1px 10px rgba(0, 32, 22, 0.55);
+}
+
+.chem-vc-sub {
+  display: block;
+  margin-top: 3px;
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  color: rgba(255, 255, 255, 0.84);
+}
+
+.chem-vc-stats {
+  display: flex;
+  flex: 0 0 auto;
+  gap: 14px;
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.86);
+  white-space: nowrap;
+}
+
+.chem-vc-stats b {
+  margin-right: 2px;
+  font-family: var(--font-mono);
+  font-size: 15px;
+  color: #dcff8a;
+}
+
+.chem-vcorner {
+  position: absolute;
+  z-index: 3;
+  width: 16px;
+  height: 16px;
+  border: 0 solid var(--ch-lime);
+  pointer-events: none;
+  filter: var(--ch-vcorner-glow);
+}
+
+.chem-vcorner-tl {
+  top: -7px;
+  left: -7px;
+  border-top-width: 2px;
+  border-left-width: 2px;
+}
+
+.chem-vcorner-tr {
+  top: -7px;
+  right: -7px;
+  border-top-width: 2px;
+  border-right-width: 2px;
+}
+
+.chem-vcorner-bl {
+  bottom: -7px;
+  left: -7px;
+  border-bottom-width: 2px;
+  border-left-width: 2px;
+}
+
+.chem-vcorner-br {
+  right: -7px;
+  bottom: -7px;
+  border-right-width: 2px;
+  border-bottom-width: 2px;
+}
+
+/* 化学方程式滚动条 */
+.chem-ticker {
+  position: relative;
+  margin-top: 14px;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+}
+
+.chem-ticker-track {
+  display: flex;
+  width: max-content;
+  animation: chem-marquee 40s linear infinite;
+}
+
+.chem-ticker-group {
+  display: flex;
+  gap: 8px;
+  padding-right: 8px;
+}
+
+.chem-ticker-item {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 10px;
+  border: 1px solid var(--ch-reaction-border);
+  background: var(--ch-reaction-bg);
+  color: var(--ch-reaction-fg);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+@keyframes chem-marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* ---------------- 右上：文案 ---------------- */
 .chem-hero-copy {
-  max-width: 660px;
+  grid-area: copy;
+  align-self: end;
+  max-width: 470px;
+  margin-bottom: 14px;
 }
 
 .chem-kicker {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 6px 12px;
+  padding: 5px 11px;
   border: 1px solid var(--ch-chip-border);
   background: var(--ch-chip-bg);
   color: var(--ch-accent);
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 10.5px;
   letter-spacing: 0.16em;
   animation: chem-rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
@@ -180,20 +405,31 @@ html[data-theme="dark"] .chem-hero {
 }
 
 @keyframes chem-pulse {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0.35; }
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
 }
 
 @keyframes chem-rise {
-  from { opacity: 0; transform: translateY(14px); }
-  to { opacity: 1; transform: translateY(0); }
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .chem-title {
-  margin: 22px 0 0;
-  font-size: clamp(40px, 5.2vw, 74px);
+  margin: 13px 0 0;
+  font-size: clamp(30px, 2.85vw, 40px);
   font-weight: 800;
-  line-height: 1.08;
+  line-height: 1.16;
   letter-spacing: -0.01em;
   color: var(--ch-fg);
   animation: chem-rise 0.8s 0.05s cubic-bezier(0.22, 1, 0.36, 1) both;
@@ -210,106 +446,67 @@ html[data-theme="dark"] .chem-hero {
 }
 
 .chem-hero-sub {
-  max-width: 54ch;
-  margin: 22px 0 0;
+  max-width: 44ch;
+  margin: 12px 0 0;
   color: var(--ch-sub);
-  font-size: 15px;
-  line-height: 1.85;
+  font-size: 13.5px;
+  line-height: 1.72;
   animation: chem-rise 0.8s 0.12s cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-.chem-stats {
-  display: flex;
-  gap: 32px;
-  margin-top: 30px;
-  animation: chem-rise 0.8s 0.18s cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-.chem-stat {
-  display: flex;
-  align-items: baseline;
-  gap: 7px;
-}
-
-.chem-stat b {
-  font-family: var(--font-mono);
-  font-size: 28px;
-  font-weight: 700;
-  color: var(--ch-fg);
-  line-height: 1;
-}
-
-.chem-stat span {
-  color: var(--ch-mute);
-  font-size: 12px;
 }
 
 .chem-cta-row {
   display: flex;
   flex-wrap: wrap;
-  gap: 12px;
-  margin-top: 30px;
-  animation: chem-rise 0.8s 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
+  gap: 10px;
+  margin-top: 16px;
+  animation: chem-rise 0.8s 0.18s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .chem-cta-primary {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  height: 46px;
-  padding: 0 22px;
+  height: 42px;
+  padding: 0 18px;
   background: linear-gradient(100deg, #0a8a60 0%, #14a87a 100%);
   color: #ffffff;
-  font-size: 14px;
+  font-size: 13.5px;
   font-weight: 700;
   letter-spacing: 0.02em;
   text-decoration: none;
-  box-shadow: 0 12px 30px -10px rgba(10, 138, 96, 0.55);
-  transition: filter 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+  box-shadow: 0 12px 28px -12px rgba(10, 138, 96, 0.6);
+  transition:
+    filter 0.2s ease,
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
 }
 
 .chem-cta-primary:hover {
   filter: brightness(1.06);
   transform: translateY(-1px);
-  box-shadow: 0 16px 36px -10px rgba(10, 138, 96, 0.62);
+  box-shadow: 0 16px 34px -12px rgba(10, 138, 96, 0.66);
 }
 
 .chem-cta-ghost {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  height: 46px;
-  padding: 0 18px;
+  height: 42px;
+  padding: 0 15px;
   border: 1px solid var(--ch-ghost-border);
   color: var(--ch-ghost-fg);
-  font-size: 14px;
+  font-size: 13.5px;
   text-decoration: none;
-  transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease;
+  transition:
+    border-color 0.2s ease,
+    color 0.2s ease,
+    background-color 0.2s ease;
 }
 
 .chem-cta-ghost:hover {
   border-color: var(--ch-accent);
   color: var(--ch-accent);
   background: var(--ch-ghost-hover-bg);
-}
-
-.chem-reactions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 34px;
-  animation: chem-rise 0.8s 0.3s cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-.chem-reactions span {
-  padding: 5px 9px;
-  border: 1px solid var(--ch-reaction-border);
-  background: var(--ch-reaction-bg);
-  color: var(--ch-reaction-fg);
-  font-family: var(--font-mono);
-  font-size: 11.5px;
-  line-height: 1.4;
-  white-space: nowrap;
 }
 
 html[data-theme="dark"] .chem-cta-primary {
@@ -324,81 +521,102 @@ html[data-theme="dark"] .chem-cta-primary:hover {
   box-shadow: 0 16px 38px -10px rgba(182, 240, 60, 0.65);
 }
 
-/* ---------------- 右侧：全息投影登录舞台（尺寸适配） ---------------- */
+/* ---------------- 右下：全息投影登录舞台（尺寸适配） ---------------- */
 .chem-holo {
-  justify-self: end;
+  grid-area: holo;
+  display: flex;
+  justify-content: center;
   width: 100%;
-  max-width: 404px;
   color: var(--holo-text);
 }
 
 .chem-holo .holo-stage {
-  width: 100%;
+  width: min(424px, 100%);
 }
 
 .chem-holo .holo-card {
-  padding: 24px 24px 20px;
+  padding: 22px 24px 18px;
+}
+
+.chem-holo .holo-logo-wrap {
+  width: 40px;
+  height: 40px;
 }
 
 .chem-holo .holo-title {
-  font-size: 26px;
+  font-size: 25px;
+}
+
+.chem-holo .holo-sub {
+  margin-top: 10px;
 }
 
 .chem-holo .holo-form {
-  margin-top: 18px;
-  gap: 14px;
+  margin-top: 14px;
+  gap: 11px;
+}
+
+.chem-holo .holo-label {
+  font-size: 10.5px;
 }
 
 .chem-holo .holo-input {
-  height: 44px;
+  height: 42px;
+  font-size: 13.5px;
+}
+
+.chem-holo .holo-agree {
+  font-size: 11.5px;
+  line-height: 1.55;
 }
 
 .chem-holo .holo-submit {
-  height: 46px;
+  height: 44px;
+  font-size: 14.5px;
 }
 
 .chem-holo .holo-foot {
-  margin-top: 16px;
-  padding-top: 14px;
+  margin-top: 12px;
+  padding-top: 12px;
 }
 
 .chem-holo .holo-rays {
-  height: 92px;
+  height: 60px;
 }
 
 .chem-holo .holo-emitter {
-  width: 184px;
-  height: 54px;
-  margin-top: -12px;
+  width: 164px;
+  height: 48px;
+  margin-top: -10px;
 }
 
 .chem-holo .holo-emitter-halo {
-  width: 156px;
+  width: 140px;
 }
 
 .chem-holo .holo-emitter-disc {
-  width: 178px;
-  height: 52px;
+  width: 158px;
+  height: 46px;
 }
 
 .chem-holo .holo-emitter-ring {
-  top: 11px;
-  width: 114px;
-  height: 19px;
+  top: 10px;
+  width: 102px;
+  height: 17px;
 }
 
 .chem-holo .holo-emitter-core {
-  top: 14px;
-  width: 76px;
-  height: 12px;
+  top: 12px;
+  width: 68px;
+  height: 11px;
 }
 
 /* 已登录欢迎卡 */
 .chem-welcome {
   display: flex;
   flex-direction: column;
-  gap: 14px;
-  margin-top: 16px;
+  gap: 12px;
+  margin-top: 14px;
 }
 
 .chem-welcome .holo-desc {
@@ -406,85 +624,12 @@ html[data-theme="dark"] .chem-cta-primary:hover {
 }
 
 .chem-welcome .holo-submit {
-  margin-top: 4px;
+  margin-top: 2px;
 }
 
 .chem-welcome .holo-foot {
   margin-top: 2px;
-  padding-top: 14px;
-}
-
-/* ---------------- 底部信息条 ---------------- */
-.chem-hero-bar {
-  position: absolute;
-  right: 0;
-  bottom: 0;
-  left: 0;
-  z-index: 2;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  padding: 12px 32px;
-  border-top: 1px solid var(--ch-bar-border);
-  background: var(--ch-bar-bg);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  color: var(--ch-bar-fg);
-  font-size: 12px;
-}
-
-.chb-left,
-.chb-right {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-}
-
-.chb-title {
-  color: var(--ch-bar-title);
-  font-size: 13px;
-  font-weight: 600;
-  letter-spacing: 0.02em;
-  white-space: nowrap;
-}
-
-.chb-divider {
-  width: 1px;
-  height: 15px;
-  background: var(--ch-divider);
-}
-
-.chb-desc {
-  color: var(--ch-bar-fg);
-}
-
-.chb-stat {
-  white-space: nowrap;
-}
-
-.chb-stat b {
-  color: var(--ch-accent);
-  font-family: var(--font-mono);
-  font-size: 14px;
-}
-
-.chb-more {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  padding: 5px 11px;
-  border: 1px solid var(--ch-chip-border);
-  color: var(--ch-accent);
-  font-weight: 600;
-  text-decoration: none;
-  white-space: nowrap;
-  transition: background-color 0.2s ease, transform 0.2s ease;
-}
-
-.chb-more:hover {
-  background: var(--ch-more-bg);
-  transform: translateY(-1px);
+  padding-top: 12px;
 }
 
 /* ---------------- 页首状态下的顶部导航 ---------------- */
@@ -537,43 +682,88 @@ html[data-theme="dark"] .hero-header {
   color: var(--hn-cta-fg);
 }
 
-/* ---------------- 响应式 ---------------- */
+/* ---------------- 响应式：Pad 竖屏 / 手机（单列：文案 → 视频 → 登录框） ---------------- */
 @media (max-width: 1023px) {
   .chem-hero {
     min-height: 0;
   }
 
   .chem-hero-inner {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "copy"
+      "video"
+      "holo";
     min-height: 0;
-    gap: 30px;
-    padding: 28px 18px 22px;
+    column-gap: 0;
+    padding: 22px 20px 34px;
   }
 
   .chem-hero-copy {
-    max-width: 560px;
-    margin: 0 auto;
+    align-self: start;
     width: 100%;
+    max-width: 640px;
+    margin: 0 auto;
   }
 
   .chem-title {
-    font-size: clamp(34px, 8.4vw, 48px);
+    font-size: clamp(30px, 6.4vw, 46px);
+  }
+
+  .chem-hero-sub {
+    max-width: 56ch;
+    font-size: 14px;
+  }
+
+  .chem-video {
+    margin-top: 20px;
+  }
+
+  .chem-video-clip {
+    aspect-ratio: 16 / 9;
   }
 
   .chem-holo {
-    justify-self: center;
-    max-width: 440px;
+    margin-top: 26px;
   }
 
-  .chem-hero-bar {
-    position: static;
-    padding: 11px 18px;
+  .chem-holo .holo-stage {
+    width: min(440px, 100%);
   }
 
-  .chb-desc,
-  .chb-divider,
-  .chb-stat {
-    display: none;
+  .chem-holo .holo-card {
+    padding: 24px 24px 20px;
+  }
+
+  .chem-holo .holo-title {
+    font-size: 27px;
+  }
+
+  .chem-holo .holo-rays {
+    height: 84px;
+  }
+
+  .chem-holo .holo-emitter {
+    width: 180px;
+    height: 52px;
+    margin-top: -12px;
+  }
+
+  .chem-holo .holo-emitter-disc {
+    width: 174px;
+    height: 50px;
+  }
+
+  .chem-holo .holo-emitter-ring {
+    top: 11px;
+    width: 112px;
+    height: 19px;
+  }
+
+  .chem-holo .holo-emitter-core {
+    top: 13px;
+    width: 76px;
+    height: 12px;
   }
 }
 
@@ -582,42 +772,71 @@ html[data-theme="dark"] .hero-header {
     padding-top: 60px;
   }
 
+  .chem-hero-inner {
+    padding: 16px 16px 28px;
+  }
+
   .chem-kicker {
-    font-size: 10px;
-    letter-spacing: 0.12em;
     padding: 5px 9px;
+    font-size: 9.5px;
+    letter-spacing: 0.1em;
+  }
+
+  .chem-title {
+    margin-top: 10px;
+    font-size: clamp(28px, 8.2vw, 38px);
   }
 
   .chem-hero-sub {
-    margin-top: 16px;
-    font-size: 13.5px;
-    line-height: 1.75;
-  }
-
-  .chem-stats {
-    gap: 22px;
-    margin-top: 22px;
-  }
-
-  .chem-stat b {
-    font-size: 23px;
+    margin-top: 10px;
+    font-size: 13px;
+    line-height: 1.7;
   }
 
   .chem-cta-row {
-    margin-top: 22px;
+    margin-top: 14px;
   }
 
-  .chem-reactions {
+  .chem-cta-primary,
+  .chem-cta-ghost {
+    height: 40px;
+    font-size: 13px;
+  }
+
+  .chem-video {
+    margin-top: 16px;
+  }
+
+  .chem-video-clip {
+    aspect-ratio: 16 / 10;
+  }
+
+  .chem-video-chip {
+    top: 10px;
+    left: 10px;
+    padding: 4px 8px;
+    font-size: 9px;
+  }
+
+  .chem-video-caption {
+    padding: 12px 12px 10px;
+  }
+
+  .chem-vc-title {
+    font-size: 13px;
+  }
+
+  .chem-vc-sub,
+  .chem-vc-stats {
     display: none;
   }
 
-  .chem-hero-bar {
-    padding: 9px 14px;
+  .chem-ticker {
+    display: none;
   }
 
-  .chb-title {
-    font-size: 12px;
-    white-space: normal;
+  .chem-holo {
+    margin-top: 22px;
   }
 
   .chem-holo .holo-card {
@@ -629,65 +848,139 @@ html[data-theme="dark"] .hero-header {
   }
 
   .chem-holo .holo-rays {
-    height: 78px;
+    height: 70px;
   }
 
   .chem-holo .holo-emitter {
-    width: 164px;
+    width: 160px;
     height: 48px;
     margin-top: -10px;
   }
 
   .chem-holo .holo-emitter-disc {
-    width: 158px;
+    width: 154px;
     height: 46px;
   }
 
   .chem-holo .holo-emitter-ring {
     top: 10px;
-    width: 102px;
+    width: 100px;
     height: 17px;
   }
 
   .chem-holo .holo-emitter-core {
     top: 12px;
-    width: 68px;
+    width: 66px;
     height: 11px;
   }
 }
 
-/* 矮屏桌面：压缩光锥与基座，保证首屏完整 */
-@media (min-width: 1024px) and (max-height: 880px) {
+/* 矮屏桌面（如 1366×768）：压缩右侧文案与全息舞台，尽量让登录框完整落在首屏 */
+@media (min-width: 1024px) and (max-height: 850px) {
   .chem-hero-inner {
-    padding-top: 26px;
-    padding-bottom: 90px;
+    column-gap: 32px;
+    padding-top: 12px;
+    padding-bottom: 16px;
   }
 
-  .chem-holo .holo-rays {
-    height: 72px;
+  .chem-hero-copy {
+    margin-bottom: 10px;
   }
 
-  .chem-holo .holo-emitter {
-    height: 46px;
-    margin-top: -10px;
+  .chem-kicker {
+    padding: 4px 9px;
+    font-size: 10px;
   }
 
-  .chem-holo .holo-emitter-disc {
-    height: 46px;
+  .chem-title {
+    margin-top: 10px;
+    font-size: clamp(26px, 2.3vw, 32px);
+  }
+
+  .chem-hero-sub {
+    margin-top: 8px;
+    font-size: 12.5px;
+    line-height: 1.62;
+  }
+
+  .chem-cta-row {
+    margin-top: 12px;
+  }
+
+  .chem-cta-primary,
+  .chem-cta-ghost {
+    height: 38px;
+    font-size: 13px;
+  }
+
+  .chem-video-clip {
+    aspect-ratio: 16 / 9;
+  }
+
+  .chem-ticker {
+    display: none;
   }
 
   .chem-holo .holo-card {
-    padding: 22px 24px 18px;
+    padding: 16px 20px 14px;
+  }
+
+  .chem-holo .holo-logo-wrap {
+    width: 36px;
+    height: 36px;
+  }
+
+  .chem-holo .holo-title {
+    font-size: 22px;
+  }
+
+  .chem-holo .holo-sub {
+    margin-top: 8px;
   }
 
   .chem-holo .holo-form {
-    margin-top: 14px;
-    gap: 11px;
+    margin-top: 10px;
+    gap: 8px;
+  }
+
+  .chem-holo .holo-input {
+    height: 38px;
+  }
+
+  .chem-holo .holo-submit {
+    height: 40px;
   }
 
   .chem-holo .holo-foot {
-    margin-top: 12px;
+    margin-top: 10px;
     padding-top: 10px;
+  }
+
+  .chem-holo .holo-rays {
+    height: 41px;
+  }
+
+  .chem-holo .holo-emitter {
+    width: 148px;
+    height: 40px;
+    margin-top: -8px;
+  }
+
+  .chem-holo .holo-emitter-disc {
+    width: 142px;
+    height: 40px;
+  }
+
+  .chem-holo .holo-emitter-ring {
+    top: 9px;
+    width: 92px;
+    height: 15px;
+  }
+
+  .chem-holo .holo-emitter-core {
+    top: 11px;
+    width: 62px;
+    height: 10px;
   }
 }
 
@@ -697,9 +990,13 @@ html[data-theme="dark"] .hero-header {
   .chem-kicker-dot,
   .chem-title,
   .chem-hero-sub,
-  .chem-stats,
   .chem-cta-row,
-  .chem-reactions {
+  .chem-video-dot,
+  .chem-ticker-track {
     animation: none !important;
+  }
+
+  .chem-video-el {
+    transition: none;
   }
 }

@@ -34,6 +34,7 @@ const REACTIONS = [
   'N₂ + 3H₂ ⇌ 2NH₃',
   'CH₃COOH ⇌ CH₃COO⁻ + H⁺',
   '2H₂O₂ —MnO₂→ 2H₂O + O₂↑',
+  'C₂H₅OH + CH₃COOH ⇌ CH₃COOC₂H₅ + H₂O',
 ]
 
 /* 光锥中上升的光点：位置、延迟、时长、尺寸 */
@@ -48,8 +49,9 @@ const PARTICLES: { left: string; delay: string; duration: string; size: number }
 ]
 
 /**
- * 落地页页首：明亮实验室（浅色默认 / 墨绿夜光暗色）场景 + 全息投影登录舞台
- * - 右侧登录框与 /login 共用 login-holo.css：悬浮玻璃卡 + 光锥 + 发光基座
+ * 落地页页首：左侧实验室动画视频 + 右侧文案与全息投影登录舞台
+ * - 视频：静音播放、进入视口才播、播完淡出后从头再来；减少动态效果 / 省流量模式只显示封面
+ * - 登录框与 /login、/register 共用 login-holo.css：悬浮玻璃卡 + 光锥 + 发光基座
  * - 未登录：直接登录（必须先勾选同意隐私政策与服务条款）或去注册
  * - 已登录：显示欢迎信息与进入题库入口
  */
@@ -57,6 +59,7 @@ export default function ChemHero({ overview }: Props) {
   const { user, setUser, logout } = useAuth()
   const nav = useNavigate()
   const accountRef = useRef<HTMLInputElement>(null)
+  const videoRef = useRef<HTMLVideoElement>(null)
 
   const [account, setAccount] = useState('')
   const [password, setPassword] = useState('')
@@ -64,13 +67,57 @@ export default function ChemHero({ overview }: Props) {
   const [agree, setAgree] = useState(false)
   const [error, setError] = useState('')
   const [busy, setBusy] = useState(false)
+  const [videoFading, setVideoFading] = useState(false)
+
+  const chapters = overview ? new Set(overview.knowledgePoints.map((k) => k.chapter || '')).size : 0
 
   // 未登录时，首屏加载 / 退出登录后光标自动落在账号框
   useEffect(() => {
     if (!user) accountRef.current?.focus({ preventScroll: true })
   }, [user])
 
-  const chapters = overview ? new Set(overview.knowledgePoints.map((k) => k.chapter || '')).size : 0
+  // 动画视频：进入视口才播放；播完淡出后用同一段素材从头再播（不做硬切 loop）
+  useEffect(() => {
+    const v = videoRef.current
+    if (!v) return
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    const conn = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection
+    if (reduce || conn?.saveData) return
+
+    v.muted = true
+    let timer = 0
+    const onEnded = () => {
+      setVideoFading(true)
+      timer = window.setTimeout(() => {
+        try {
+          v.currentTime = 0
+        } catch {
+          /* 忽略个别浏览器 seek 异常 */
+        }
+        void v.play().catch(() => {})
+        setVideoFading(false)
+      }, 640)
+    }
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          if (e.isIntersecting) {
+            if (v.paused && !v.ended) void v.play().catch(() => {})
+          } else if (!v.paused) {
+            v.pause()
+          }
+        }
+      },
+      { threshold: 0.12 },
+    )
+    v.addEventListener('ended', onEnded)
+    io.observe(v)
+    return () => {
+      window.clearTimeout(timer)
+      v.removeEventListener('ended', onEnded)
+      io.disconnect()
+    }
+  }, [])
 
   async function onSubmit(e: FormEvent) {
     e.preventDefault()
@@ -97,17 +144,76 @@ export default function ChemHero({ overview }: Props) {
 
   return (
     <section className="chem-hero" aria-label="摩尔化学登录">
-      {/* 动态背景：分子网络 + 气泡 + 元素符号 */}
+      {/* 背景：光晕 + 分子网络画布 + 网格 */}
       <div className="chem-hero-bg" aria-hidden="true">
         <div className="chem-hero-glow chem-hero-glow-a" />
         <div className="chem-hero-glow chem-hero-glow-b" />
-        <MoleculeCanvas className="chem-hero-canvas" density={38} />
+        <MoleculeCanvas className="chem-hero-canvas" density={30} />
         <div className="chem-hero-grid" />
         <div className="chem-hero-vignette" />
       </div>
 
       <div className="chem-hero-inner">
-        {/* 左侧文案 */}
+        {/* 左：实验室动画视频 */}
+        <div className="chem-video">
+          <div className="chem-video-frame">
+            <div className="chem-video-clip">
+              <video
+                ref={videoRef}
+                className={`chem-video-el${videoFading ? ' is-fading' : ''}`}
+                src="/media/hero-lab.mp4"
+                poster="/media/hero-lab-poster.jpg"
+                muted
+                playsInline
+                preload="metadata"
+                aria-label="化学实验室动画：烧瓶里的化学世界、分子结构与实验仪器"
+              />
+              <div className="chem-video-shade" aria-hidden="true" />
+              <div className="chem-video-chip font-mono">
+                <span className="chem-video-dot" aria-hidden="true" />
+                LIVE · 化学实验室
+              </div>
+              <div className="chem-video-caption">
+                <div className="chem-vc-text">
+                  <span className="chem-vc-title">一颗烧瓶，装下整个化学世界</span>
+                  <span className="chem-vc-sub">分子结构 · 反应现象 · 实验仪器</span>
+                </div>
+                <div className="chem-vc-stats">
+                  <span>
+                    <b>{overview ? overview.knowledgePoints.length : '—'}</b> 知识点
+                  </span>
+                  <span>
+                    <b>{overview ? overview.questionCount : '—'}</b> 题
+                  </span>
+                  <span>
+                    <b>{overview ? chapters : '—'}</b> 章节
+                  </span>
+                </div>
+              </div>
+            </div>
+            <span className="chem-vcorner chem-vcorner-tl" aria-hidden="true" />
+            <span className="chem-vcorner chem-vcorner-tr" aria-hidden="true" />
+            <span className="chem-vcorner chem-vcorner-bl" aria-hidden="true" />
+            <span className="chem-vcorner chem-vcorner-br" aria-hidden="true" />
+          </div>
+
+          {/* 化学方程式滚动条 */}
+          <div className="chem-ticker" aria-hidden="true">
+            <div className="chem-ticker-track">
+              {[0, 1].map((g) => (
+                <div className="chem-ticker-group" key={g}>
+                  {REACTIONS.map((r) => (
+                    <span className="chem-ticker-item" key={r}>
+                      <MathText text={r} />
+                    </span>
+                  ))}
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        {/* 右上：文案 */}
         <div className="chem-hero-copy">
           <div className="chem-kicker">
             <span className="chem-kicker-dot" aria-hidden="true" />
@@ -122,40 +228,17 @@ export default function ChemHero({ overview }: Props) {
             从物质的量到有机合成，按教材章节整理知识点卡片与题库：选一个知识点，逐题作答，即时看解析，错题自动收进错题本。
           </p>
 
-          <div className="chem-stats">
-            <div className="chem-stat">
-              <b>{overview ? overview.knowledgePoints.length : '—'}</b>
-              <span>个知识点</span>
-            </div>
-            <div className="chem-stat">
-              <b>{overview ? overview.questionCount : '—'}</b>
-              <span>道练习题</span>
-            </div>
-            <div className="chem-stat">
-              <b>{overview ? chapters : '—'}</b>
-              <span>个章节</span>
-            </div>
-          </div>
-
           <div className="chem-cta-row">
             <Link to={user ? '/app' : '/register'} className="chem-cta-primary">
-              {user ? '进入题库' : '开始刷题'} <ArrowRight size={17} weight="bold" />
+              {user ? '进入题库' : '开始刷题'} <ArrowRight size={16} weight="bold" />
             </Link>
             <a href="#knowledge" className="chem-cta-ghost">
-              浏览知识点 <ArrowDown size={15} weight="bold" />
+              浏览知识点 <ArrowDown size={14} weight="bold" />
             </a>
-          </div>
-
-          <div className="chem-reactions" aria-hidden="true">
-            {REACTIONS.map((r) => (
-              <span key={r}>
-                <MathText text={r} />
-              </span>
-            ))}
           </div>
         </div>
 
-        {/* 右侧：全息投影登录舞台（与 /login 共用样式） */}
+        {/* 右下：全息投影登录舞台（与 /login 共用样式） */}
         <div className="chem-holo holo-scope" role="region" aria-label="登录摩尔化学">
           <div className="holo-stage">
             <section className="holo-card" aria-labelledby="hero-title">
@@ -172,7 +255,7 @@ export default function ChemHero({ overview }: Props) {
                   <div className="flex items-start justify-between gap-3">
                     <div className="flex items-center gap-3">
                       <div className="holo-logo-wrap">
-                        <Logo size={32} />
+                        <Logo size={30} />
                       </div>
                       <div>
                         <div className="holo-kicker font-mono">
@@ -206,7 +289,7 @@ export default function ChemHero({ overview }: Props) {
                   <div className="flex items-start justify-between gap-3">
                     <div className="flex items-center gap-3">
                       <div className="holo-logo-wrap">
-                        <Logo size={32} />
+                        <Logo size={30} />
                       </div>
                       <div>
                         <div className="holo-kicker font-mono">
@@ -367,26 +450,6 @@ export default function ChemHero({ overview }: Props) {
               </div>
             </div>
           </div>
-        </div>
-      </div>
-
-      {/* 底部信息条 */}
-      <div className="chem-hero-bar">
-        <div className="chb-left">
-          <span className="chb-title">反应发生，从记住一个知识点开始</span>
-          <span className="chb-divider" aria-hidden="true" />
-          <span className="chb-desc">按高中化学知识点归类 · 逐题作答 · 即时解析</span>
-        </div>
-        <div className="chb-right">
-          <span className="chb-stat">
-            <b>{overview?.knowledgePoints?.length ?? '—'}</b> 知识点
-          </span>
-          <span className="chb-stat">
-            <b>{overview?.questionCount ?? '—'}</b> 题
-          </span>
-          <a href="#knowledge" className="chb-more">
-            浏览知识点 <ArrowDown size={14} weight="bold" />
-          </a>
         </div>
       </div>
     </section>
