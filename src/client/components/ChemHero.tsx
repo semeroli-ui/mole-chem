@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from 'react'
+import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import {
   ArrowDown,
@@ -56,6 +56,7 @@ const PARTICLES: { left: string; delay: string; duration: string; size: number }
 export default function ChemHero({ overview }: Props) {
   const { user, setUser, logout } = useAuth()
   const nav = useNavigate()
+  const accountRef = useRef<HTMLInputElement>(null)
 
   const [account, setAccount] = useState('')
   const [password, setPassword] = useState('')
@@ -63,6 +64,11 @@ export default function ChemHero({ overview }: Props) {
   const [agree, setAgree] = useState(false)
   const [error, setError] = useState('')
   const [busy, setBusy] = useState(false)
+
+  // 未登录时，首屏加载 / 退出登录后光标自动落在账号框
+  useEffect(() => {
+    if (!user) accountRef.current?.focus({ preventScroll: true })
+  }, [user])
 
   const chapters = overview ? new Set(overview.knowledgePoints.map((k) => k.chapter || '')).size : 0
 
@@ -227,6 +233,7 @@ export default function ChemHero({ overview }: Props) {
                       <div className="holo-input-wrap">
                         <User size={16} className="holo-input-icon" aria-hidden="true" />
                         <input
+                          ref={accountRef}
                           id="hero-account"
                           name="account"
                           autoComplete="username"

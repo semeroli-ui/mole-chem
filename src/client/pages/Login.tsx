@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from 'react'
+import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import {
   ArrowLeft,
@@ -34,12 +34,18 @@ export default function Login() {
   const nav = useNavigate()
   const [sp] = useSearchParams()
   const { setUser } = useAuth()
+  const accountRef = useRef<HTMLInputElement>(null)
   const [account, setAccount] = useState('')
   const [password, setPassword] = useState('')
   const [showPwd, setShowPwd] = useState(false)
   const [agree, setAgree] = useState(false)
   const [error, setError] = useState('')
   const [busy, setBusy] = useState(false)
+
+  // 进入页面后光标直接落在「账号」上，减少一次点击
+  useEffect(() => {
+    accountRef.current?.focus({ preventScroll: true })
+  }, [])
 
   async function onSubmit(e: FormEvent) {
     e.preventDefault()
@@ -127,6 +133,7 @@ export default function Login() {
                   <div className="holo-input-wrap">
                     <User size={16} className="holo-input-icon" aria-hidden="true" />
                     <input
+                      ref={accountRef}
                       id="account"
                       name="account"
                       autoComplete="username"
