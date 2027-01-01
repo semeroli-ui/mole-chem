@@ -4,7 +4,8 @@
  * - 登录框造型来自 login-holo.css（.holo-scope / .holo-card / .holo-rays / .holo-emitter），这里只做尺寸适配
  * - 布局用 grid-template-areas：
  *     桌面： "video holo" / "copy copy"   （上排视频 + 全息登录并排，下排整条文案横栏）
- *     窄屏： "copy" / "video" / "holo"     （文案 → 视频 → 登录框）
+ *     窄屏： "copy" / "video" / "holo"     （Pad 竖屏：文案 → 视频 → 登录框）
+ *     手机： "video" / "holo" / "copy"     （≤639px：视频与全息舞台在最上，文案落到下方）
  */
 
 .chem-hero {
@@ -804,7 +805,12 @@ html[data-theme="dark"] .hero-header {
   }
 
   .chem-hero-inner {
-    padding: 16px 16px 28px;
+    /* 手机端：视频与全息舞台提到最上面，文案整块落到它们下面 */
+    grid-template-areas:
+      "video"
+      "holo"
+      "copy";
+    padding: 12px 16px 28px;
   }
 
   .chem-kicker {
@@ -834,8 +840,12 @@ html[data-theme="dark"] .hero-header {
     font-size: 13px;
   }
 
+  .chem-hero-copy {
+    margin-top: 26px;
+  }
+
   .chem-video {
-    margin-top: 16px;
+    margin-top: 0;
   }
 
   .chem-video-clip {
