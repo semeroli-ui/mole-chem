@@ -1,74 +1,80 @@
 /*
- * 登录页 · 全息投影试剂台（HOLO LAB）
- * 造型参考：悬浮登录卡 + 光锥 + 发光基座投影器（Uiverse Login 全息造型），
- * 配色改为本项目的暗场 + 荧光绿 / 青色，暗色（默认）与浅色主题共用一套变量。
+ * 全息投影登录舞台（HOLO LAB）——登录页 /login 与落地页页首登录框共用
+ * 造型：悬浮玻璃登录卡 + 光锥 + 发光投影基座 + 上升光点
+ * 配色：明亮实验室（默认，浅色）为白玻璃卡 + 青绿光锥；暗色为墨绿玻璃卡 + 荧光绿光锥
  */
 
-.holo-page {
-  --holo-text: #edf8ea;
-  --holo-dim: #8fae9f;
-  --holo-cyan: #45e6c8;
+/* ============ 作用域：只提供颜色变量，不含页面背景 ============ */
+.holo-scope {
+  /* 浅色（默认）：明亮实验室 */
+  --holo-text: #0e2a20;
+  --holo-dim: #4f6c5d;
+  --holo-cyan: #0b8f78;
+  --holo-lime: #4f9a00;
+  --holo-link: #0a7d64;
+  --holo-danger: #b3261e;
+  --holo-glow: rgba(18, 170, 140, 0.32);
+  --holo-glow-soft: rgba(18, 170, 140, 0.1);
+  --holo-line: rgba(14, 110, 85, 0.16);
+  --holo-grid-line: rgba(12, 100, 74, 0.09);
+  --holo-card-bg: linear-gradient(180deg, rgba(255, 255, 255, 0.94) 0%, rgba(240, 251, 246, 0.95) 100%);
+  --holo-card-border: rgba(16, 150, 122, 0.45);
+  --holo-input-bg: rgba(255, 255, 255, 0.86);
+  --holo-input-bg-focus: #ffffff;
+  --holo-input-border: rgba(16, 132, 108, 0.28);
+  --holo-input-focus: rgba(10, 132, 106, 0.88);
+  --holo-beam-bright: #19b596;
+  --holo-particle: #12a088;
+  --holo-scan: rgba(28, 190, 158, 0.13);
+  --holo-submit-bg: linear-gradient(100deg, #9fe22c 0%, #38d39c 100%);
+  --holo-submit-text: #05261a;
+  --holo-halo: rgba(40, 214, 184, 0.8);
+  --holo-halo-2: rgba(40, 140, 220, 0.3);
+}
+
+/* 暗色（墨绿夜光） */
+html[data-theme="dark"] .holo-scope {
+  --holo-text: #f1f8ea;
+  --holo-dim: #a9c4b3;
+  --holo-cyan: #4be6cd;
   --holo-lime: #b6f03c;
   --holo-link: #8dffe4;
-  --holo-danger: #ff9c9c;
-  --holo-glow: rgba(70, 232, 198, 0.5);
-  --holo-glow-soft: rgba(70, 232, 198, 0.16);
-  --holo-line: rgba(120, 255, 215, 0.14);
-  --holo-grid-line: rgba(150, 255, 220, 0.085);
-  --holo-card-bg: linear-gradient(180deg, rgba(14, 36, 27, 0.9) 0%, rgba(6, 17, 12, 0.94) 100%);
-  --holo-card-border: rgba(125, 255, 214, 0.42);
-  --holo-input-bg: rgba(3, 10, 7, 0.66);
-  --holo-input-bg-focus: rgba(5, 16, 11, 0.84);
-  --holo-input-border: rgba(125, 255, 214, 0.2);
-  --holo-input-focus: rgba(142, 255, 224, 0.82);
-  --holo-beam-bright: #62ffe4;
-  --holo-beam-fade: rgba(98, 255, 228, 0.04);
+  --holo-danger: #ffa6a6;
+  --holo-glow: rgba(78, 236, 205, 0.5);
+  --holo-glow-soft: rgba(78, 236, 205, 0.16);
+  --holo-line: rgba(130, 255, 220, 0.16);
+  --holo-grid-line: rgba(150, 255, 220, 0.09);
+  --holo-card-bg: linear-gradient(180deg, rgba(24, 56, 43, 0.86) 0%, rgba(14, 36, 28, 0.92) 100%);
+  --holo-card-border: rgba(130, 255, 220, 0.45);
+  --holo-input-bg: rgba(8, 24, 18, 0.6);
+  --holo-input-bg-focus: rgba(10, 30, 22, 0.8);
+  --holo-input-border: rgba(130, 255, 220, 0.22);
+  --holo-input-focus: rgba(146, 255, 228, 0.85);
+  --holo-beam-bright: #6affe6;
   --holo-particle: #a5ffe6;
   --holo-scan: rgba(160, 255, 240, 0.16);
   --holo-submit-bg: linear-gradient(100deg, #b6f03c 0%, #74ea9a 45%, #3ad9c6 100%);
   --holo-submit-text: #05140c;
   --holo-halo: rgba(110, 255, 225, 0.85);
   --holo-halo-2: rgba(60, 180, 255, 0.4);
+}
 
+/* ============ 独立登录页的背景 ============ */
+.holo-page {
   position: relative;
   isolation: isolate;
   color: var(--holo-text);
   background:
-    radial-gradient(72% 46% at 50% 88%, rgba(60, 226, 190, 0.2), transparent 70%),
-    radial-gradient(90% 58% at 50% 0%, rgba(182, 240, 60, 0.09), transparent 62%),
-    linear-gradient(180deg, #0a1611 0%, #060d0a 55%, #030705 100%);
+    radial-gradient(72% 46% at 50% 88%, rgba(46, 196, 165, 0.24), transparent 70%),
+    radial-gradient(90% 58% at 50% 0%, rgba(170, 226, 90, 0.26), transparent 62%),
+    linear-gradient(180deg, #ffffff 0%, #f0faf5 46%, #e2f3ea 100%);
 }
 
-html[data-theme="light"] .holo-page {
-  --holo-text: #11231a;
-  --holo-dim: #54695d;
-  --holo-cyan: #0d8d76;
-  --holo-lime: #5d9600;
-  --holo-link: #0b7a63;
-  --holo-danger: #a32016;
-  --holo-glow: rgba(26, 170, 140, 0.38);
-  --holo-glow-soft: rgba(26, 170, 140, 0.12);
-  --holo-line: rgba(20, 120, 95, 0.14);
-  --holo-grid-line: rgba(20, 120, 95, 0.1);
-  --holo-card-bg: linear-gradient(180deg, rgba(255, 255, 255, 0.95) 0%, rgba(236, 248, 242, 0.96) 100%);
-  --holo-card-border: rgba(20, 150, 125, 0.45);
-  --holo-input-bg: rgba(255, 255, 255, 0.85);
-  --holo-input-bg-focus: #ffffff;
-  --holo-input-border: rgba(20, 140, 115, 0.26);
-  --holo-input-focus: rgba(13, 132, 106, 0.85);
-  --holo-beam-bright: #1fbfa0;
-  --holo-beam-fade: rgba(31, 191, 160, 0.02);
-  --holo-particle: #1fa88c;
-  --holo-scan: rgba(31, 191, 160, 0.12);
-  --holo-submit-bg: linear-gradient(100deg, #4c7a00 0%, #16866f 55%, #13729e 100%);
-  --holo-submit-text: #ffffff;
-  --holo-halo: rgba(40, 210, 180, 0.75);
-  --holo-halo-2: rgba(40, 130, 220, 0.3);
-
+html[data-theme="dark"] .holo-page {
   background:
-    radial-gradient(72% 46% at 50% 88%, rgba(46, 196, 165, 0.26), transparent 70%),
-    radial-gradient(90% 58% at 50% 0%, rgba(150, 205, 50, 0.14), transparent 62%),
-    linear-gradient(180deg, #f5f9f0 0%, #e9f2e7 58%, #dcebdf 100%);
+    radial-gradient(72% 46% at 50% 88%, rgba(60, 226, 190, 0.22), transparent 70%),
+    radial-gradient(90% 58% at 50% 0%, rgba(182, 240, 60, 0.12), transparent 62%),
+    linear-gradient(180deg, #1a3d2f 0%, #132e23 55%, #0d2119 100%);
 }
 
 /* ---------------- 背景层 ---------------- */
@@ -102,7 +108,7 @@ html[data-theme="light"] .holo-page {
   top: -18vw;
   width: 52vw;
   height: 52vw;
-  background: radial-gradient(circle, rgba(182, 240, 60, 0.15), transparent 68%);
+  background: radial-gradient(circle, rgba(190, 240, 90, 0.3), transparent 68%);
   animation: holo-drift-a 18s ease-in-out infinite alternate;
 }
 
@@ -111,7 +117,7 @@ html[data-theme="light"] .holo-page {
   bottom: -20vw;
   width: 56vw;
   height: 56vw;
-  background: radial-gradient(circle, rgba(60, 226, 190, 0.18), transparent 68%);
+  background: radial-gradient(circle, rgba(60, 214, 178, 0.26), transparent 68%);
   animation: holo-drift-b 22s ease-in-out infinite alternate;
 }
 
@@ -179,19 +185,20 @@ html[data-theme="light"] .holo-page {
   border: 1px solid var(--holo-card-border);
   background: var(--holo-card-bg);
   backdrop-filter: blur(16px) saturate(1.1);
+  -webkit-backdrop-filter: blur(16px) saturate(1.1);
   box-shadow:
     0 0 34px var(--holo-glow),
-    0 0 90px rgba(60, 226, 190, 0.14),
-    0 30px 70px rgba(0, 0, 0, 0.55),
-    inset 0 1px 0 rgba(255, 255, 255, 0.07);
+    0 26px 60px rgba(12, 80, 58, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.7);
   animation: holo-float 6.5s ease-in-out infinite;
 }
 
-html[data-theme="light"] .holo-card {
+html[data-theme="dark"] .holo-card {
   box-shadow:
     0 0 34px var(--holo-glow),
-    0 30px 70px rgba(31, 74, 58, 0.18),
-    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    0 0 90px rgba(60, 226, 190, 0.14),
+    0 30px 70px rgba(0, 0, 0, 0.5),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
 }
 
 /* 渐变描边：荧光绿 → 青 */
@@ -204,15 +211,25 @@ html[data-theme="light"] .holo-card {
   pointer-events: none;
   background: linear-gradient(
     135deg,
-    rgba(182, 240, 60, 0.85) 0%,
-    rgba(98, 255, 228, 0.18) 32%,
-    rgba(98, 255, 228, 0.1) 66%,
-    rgba(182, 240, 60, 0.72) 100%
+    rgba(154, 226, 60, 0.85) 0%,
+    rgba(30, 190, 160, 0.22) 32%,
+    rgba(30, 190, 160, 0.12) 66%,
+    rgba(154, 226, 60, 0.72) 100%
   );
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
   -webkit-mask-composite: xor;
   mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
   mask-composite: exclude;
+}
+
+html[data-theme="dark"] .holo-card::before {
+  background: linear-gradient(
+    135deg,
+    rgba(182, 240, 60, 0.85) 0%,
+    rgba(98, 255, 228, 0.18) 32%,
+    rgba(98, 255, 228, 0.1) 66%,
+    rgba(182, 240, 60, 0.72) 100%
+  );
 }
 
 .holo-corner {
@@ -222,8 +239,8 @@ html[data-theme="light"] .holo-card {
   height: 14px;
   border: 0 solid var(--holo-lime);
   pointer-events: none;
-  opacity: 0.9;
-  filter: drop-shadow(0 0 6px rgba(182, 240, 60, 0.55));
+  opacity: 0.95;
+  filter: drop-shadow(0 0 5px rgba(120, 210, 60, 0.5));
 }
 
 .holo-corner-tl {
@@ -268,7 +285,7 @@ html[data-theme="light"] .holo-card {
   right: 0;
   top: -45%;
   height: 45%;
-  background: linear-gradient(180deg, transparent 0%, rgba(160, 255, 240, 0.05) 55%, var(--holo-scan) 100%);
+  background: linear-gradient(180deg, transparent 0%, rgba(60, 210, 180, 0.04) 55%, var(--holo-scan) 100%);
   animation: holo-scan 5.2s linear infinite;
 }
 
@@ -315,6 +332,13 @@ html[data-theme="light"] .holo-card {
   letter-spacing: 0.06em;
   color: var(--holo-text);
   text-shadow: 0 0 26px var(--holo-glow);
+}
+
+.holo-desc {
+  margin: 8px 0 0;
+  color: var(--holo-dim);
+  font-size: 12.5px;
+  line-height: 1.65;
 }
 
 .holo-sub {
@@ -414,7 +438,7 @@ html[data-theme="light"] .holo-card {
   box-shadow:
     inset 0 0 0 1px var(--holo-input-focus),
     0 0 22px var(--holo-glow-soft),
-    0 0 0 4px rgba(70, 232, 198, 0.08);
+    0 0 0 4px rgba(40, 200, 168, 0.1);
 }
 
 .holo-eye {
@@ -480,7 +504,7 @@ html[data-theme="light"] .holo-card {
   top: 1px;
   width: 5px;
   height: 9px;
-  border: solid #05140c;
+  border: solid #05261a;
   border-width: 0 2px 2px 0;
   transform: rotate(45deg);
 }
@@ -496,13 +520,30 @@ html[data-theme="light"] .holo-card {
   color: var(--holo-lime);
 }
 
+.holo-linkbtn {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--holo-link);
+  font-size: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.holo-linkbtn:hover {
+  color: var(--holo-lime);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 .holo-error {
   display: flex;
   align-items: flex-start;
   gap: 8px;
   padding: 9px 11px;
-  border: 1px solid rgba(255, 107, 107, 0.42);
-  background: rgba(255, 107, 107, 0.1);
+  border: 1px solid rgba(216, 74, 63, 0.4);
+  background: rgba(216, 74, 63, 0.08);
   color: var(--holo-danger);
   font-size: 12px;
   line-height: 1.5;
@@ -531,9 +572,10 @@ html[data-theme="light"] .holo-card {
   font-size: 15px;
   font-weight: 700;
   letter-spacing: 0.12em;
+  text-decoration: none;
   cursor: pointer;
   box-shadow:
-    0 12px 30px rgba(60, 220, 180, 0.32),
+    0 12px 28px rgba(40, 190, 150, 0.32),
     inset 0 1px 0 rgba(255, 255, 255, 0.35);
   transition: transform 0.18s ease, box-shadow 0.25s ease, filter 0.25s ease;
 }
@@ -554,7 +596,7 @@ html[data-theme="light"] .holo-card {
   transform: translateY(-1px);
   filter: saturate(1.08) brightness(1.04);
   box-shadow:
-    0 16px 38px rgba(60, 220, 180, 0.45),
+    0 16px 36px rgba(40, 190, 150, 0.44),
     inset 0 0 0 1px rgba(255, 255, 255, 0.3);
 }
 
@@ -567,9 +609,9 @@ html[data-theme="light"] .holo-card {
   border-color: rgba(255, 255, 255, 0.14);
   background: var(--holo-submit-bg);
   color: var(--holo-submit-text);
-  filter: saturate(0.55) brightness(0.84);
-  opacity: 0.7;
-  box-shadow: 0 8px 22px rgba(60, 220, 180, 0.14);
+  filter: saturate(0.5) brightness(0.92);
+  opacity: 0.55;
+  box-shadow: none;
 }
 
 .holo-foot {
@@ -641,11 +683,19 @@ html[data-theme="light"] .holo-card {
   height: 58px;
   transform: translateX(-50%);
   border-radius: 50%;
-  background: radial-gradient(ellipse at 50% 26%, #33564a 0%, #1a2e26 42%, #0a1410 78%, #050a08 100%);
+  background: radial-gradient(ellipse at 50% 26%, #3c6a59 0%, #20463a 42%, #10261d 78%, #081510 100%);
   box-shadow:
-    0 22px 34px rgba(0, 0, 0, 0.6),
-    inset 0 -10px 22px rgba(60, 226, 190, 0.22),
-    inset 0 2px 0 rgba(180, 255, 235, 0.28);
+    0 22px 34px rgba(12, 60, 44, 0.28),
+    inset 0 -10px 22px rgba(70, 226, 190, 0.26),
+    inset 0 2px 0 rgba(190, 255, 238, 0.32);
+}
+
+html[data-theme="dark"] .holo-emitter-disc {
+  background: radial-gradient(ellipse at 50% 26%, #356050 0%, #1c3c30 42%, #0e2119 78%, #06120d 100%);
+  box-shadow:
+    0 22px 34px rgba(0, 0, 0, 0.55),
+    inset 0 -10px 22px rgba(70, 226, 190, 0.24),
+    inset 0 2px 0 rgba(190, 255, 238, 0.28);
 }
 
 .holo-emitter-ring {
@@ -655,7 +705,7 @@ html[data-theme="light"] .holo-card {
   width: 128px;
   height: 22px;
   transform: translateX(-50%);
-  border: 1px solid rgba(140, 255, 228, 0.5);
+  border: 1px solid rgba(120, 235, 208, 0.6);
   border-radius: 50%;
   box-shadow: inset 0 0 16px rgba(90, 240, 210, 0.45), 0 0 12px rgba(90, 240, 210, 0.35);
 }
@@ -668,7 +718,7 @@ html[data-theme="light"] .holo-card {
   height: 14px;
   transform: translateX(-50%);
   border-radius: 50%;
-  background: radial-gradient(ellipse at 50% 50%, #f2fffb 0%, #8effe8 30%, #37b8ff 66%, rgba(40, 120, 255, 0) 100%);
+  background: radial-gradient(ellipse at 50% 50%, #ffffff 0%, #8effe8 30%, #37b8ff 66%, rgba(40, 120, 255, 0) 100%);
   box-shadow: 0 0 26px rgba(120, 255, 232, 0.9), 0 0 54px rgba(60, 160, 255, 0.55);
   animation: holo-core 3.4s ease-in-out infinite;
 }
@@ -845,5 +895,23 @@ html[data-theme="light"] .holo-card {
   .holo-foot {
     margin-top: 14px;
     padding-top: 12px;
+  }
+}
+
+/* ---------------- 减少动态效果 ---------------- */
+@media (prefers-reduced-motion: reduce) {
+  .holo-card,
+  .holo-card-scan,
+  .holo-rays-svg,
+  .holo-particle,
+  .holo-kicker-dot,
+  .holo-emitter-halo,
+  .holo-emitter-core,
+  .holo-aurora {
+    animation: none !important;
+  }
+
+  .holo-particle {
+    opacity: 0.55;
   }
 }

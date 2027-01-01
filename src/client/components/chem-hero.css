@@ -1,17 +1,88 @@
 /*
- * 落地页页首：化学实验室暗场 + 玻璃登录面板
- * 仅作用于页首及页首状态下的顶部导航；该区域固定暗色，不随浅色主题变化
+ * 落地页页首：明亮实验室（默认浅色）+ 墨绿夜光（暗色）
+ * - 右侧登录框是全息投影舞台：造型来自 login-holo.css（.holo-scope / .holo-card / .holo-rays / .holo-emitter），
+ *   这里只做尺寸与配色适配
+ * - 本文件负责：页首背景、左侧文案、底部信息条、页首状态下的顶部导航
  */
 
 .chem-hero {
+  /* 浅色默认：宽敞明亮的实验室（白 + 薄荷绿 + 淡黄绿光晕） */
+  --ch-fg: #0e2a20;
+  --ch-sub: #4b6a5b;
+  --ch-mute: #5d7d6d;
+  --ch-accent: #0a8a60;
+  --ch-accent-hover: #087150;
+  --ch-title-grad: linear-gradient(100deg, #0a8a60 0%, #2ea043 52%, #74a80a 100%);
+  --ch-title-glow: drop-shadow(0 8px 20px rgba(10, 138, 96, 0.18));
+  --ch-chip-border: rgba(10, 138, 96, 0.26);
+  --ch-chip-bg: rgba(10, 138, 96, 0.07);
+  --ch-dot: #0a8a60;
+  --ch-dot-glow: rgba(10, 138, 96, 0.5);
+  --ch-ghost-border: rgba(12, 90, 68, 0.2);
+  --ch-ghost-fg: #1c4a3a;
+  --ch-ghost-hover-bg: rgba(10, 138, 96, 0.06);
+  --ch-reaction-border: rgba(10, 130, 100, 0.16);
+  --ch-reaction-bg: rgba(255, 255, 255, 0.66);
+  --ch-reaction-fg: #4b6a5b;
+  --ch-bar-border: rgba(10, 130, 100, 0.14);
+  --ch-bar-bg: linear-gradient(180deg, rgba(255, 255, 255, 0.55), rgba(244, 252, 248, 0.92));
+  --ch-bar-fg: #5d7d6d;
+  --ch-bar-title: #0e2a20;
+  --ch-divider: rgba(14, 70, 54, 0.16);
+  --ch-more-bg: rgba(10, 138, 96, 0.08);
+  --ch-glow-lime: rgba(168, 224, 84, 0.34);
+  --ch-glow-teal: rgba(56, 198, 168, 0.28);
+  --ch-grid: rgba(12, 95, 68, 0.075);
+  --ch-vignette:
+    radial-gradient(ellipse at 50% 48%, transparent 62%, rgba(186, 226, 206, 0.32) 100%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.55) 0%, transparent 15%, transparent 82%, rgba(226, 244, 234, 0.8) 100%);
   position: relative;
   min-height: 100dvh;
   padding-top: 64px;
   overflow: hidden;
   isolation: isolate;
   background:
-    radial-gradient(120% 92% at 10% 0%, #17291e 0%, #101d15 40%, #0a130e 78%, #070f0b 100%);
-  color: #eef4e6;
+    radial-gradient(64% 58% at 82% 22%, var(--ch-glow-teal) 0%, transparent 68%),
+    radial-gradient(58% 52% at 6% 2%, var(--ch-glow-lime) 0%, transparent 70%),
+    linear-gradient(180deg, #ffffff 0%, #f2fbf6 44%, #e3f3eb 100%);
+  color: var(--ch-fg);
+}
+
+/* 暗色：墨绿夜光，提亮后的实验室夜色 */
+html[data-theme="dark"] .chem-hero {
+  --ch-fg: #f1f8ea;
+  --ch-sub: #b0c9b8;
+  --ch-mute: #9bb7a6;
+  --ch-accent: #b6f03c;
+  --ch-accent-hover: #c9ff5c;
+  --ch-title-grad: linear-gradient(100deg, #e6ff96 0%, #c6ff4a 48%, #7cf0b0 100%);
+  --ch-title-glow: drop-shadow(0 0 28px rgba(182, 240, 60, 0.4));
+  --ch-chip-border: rgba(182, 240, 60, 0.35);
+  --ch-chip-bg: rgba(182, 240, 60, 0.07);
+  --ch-dot: #b6f03c;
+  --ch-dot-glow: rgba(182, 240, 60, 0.65);
+  --ch-ghost-border: rgba(238, 244, 230, 0.2);
+  --ch-ghost-fg: #dbe6d2;
+  --ch-ghost-hover-bg: rgba(182, 240, 60, 0.06);
+  --ch-reaction-border: rgba(182, 240, 60, 0.14);
+  --ch-reaction-bg: rgba(255, 255, 255, 0.04);
+  --ch-reaction-fg: #b9cfbf;
+  --ch-bar-border: rgba(182, 240, 60, 0.16);
+  --ch-bar-bg: linear-gradient(180deg, rgba(14, 34, 27, 0.35), rgba(12, 30, 24, 0.9));
+  --ch-bar-fg: #a3bfae;
+  --ch-bar-title: #eef6e6;
+  --ch-divider: rgba(238, 244, 230, 0.16);
+  --ch-more-bg: rgba(182, 240, 60, 0.12);
+  --ch-glow-lime: rgba(182, 240, 60, 0.16);
+  --ch-glow-teal: rgba(64, 226, 190, 0.22);
+  --ch-grid: rgba(182, 240, 60, 0.075);
+  --ch-vignette:
+    radial-gradient(ellipse at 50% 48%, transparent 60%, rgba(6, 20, 15, 0.45) 100%),
+    linear-gradient(180deg, rgba(8, 22, 16, 0.32) 0%, transparent 15%, transparent 80%, rgba(8, 22, 17, 0.72) 100%);
+  background:
+    radial-gradient(68% 60% at 80% 18%, var(--ch-glow-teal) 0%, transparent 68%),
+    radial-gradient(62% 54% at 6% 2%, var(--ch-glow-lime) 0%, transparent 70%),
+    linear-gradient(170deg, #1c4133 0%, #17372b 42%, #112a21 78%, #0e221b 100%);
 }
 
 .chem-hero-bg {
@@ -32,7 +103,7 @@
   top: -24vw;
   width: 74vw;
   height: 74vw;
-  background: radial-gradient(circle, rgba(182, 240, 60, 0.3) 0%, rgba(182, 240, 60, 0.09) 40%, transparent 72%);
+  background: radial-gradient(circle, var(--ch-glow-lime) 0%, transparent 72%);
 }
 
 .chem-hero-glow-b {
@@ -40,7 +111,7 @@
   bottom: -22vw;
   width: 56vw;
   height: 56vw;
-  background: radial-gradient(circle, rgba(72, 196, 132, 0.34) 0%, rgba(72, 196, 132, 0.1) 46%, transparent 74%);
+  background: radial-gradient(circle, var(--ch-glow-teal) 0%, transparent 74%);
 }
 
 .chem-hero-canvas {
@@ -54,8 +125,8 @@
   position: absolute;
   inset: 0;
   background-image:
-    linear-gradient(to right, rgba(182, 240, 60, 0.075) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(182, 240, 60, 0.075) 1px, transparent 1px);
+    linear-gradient(to right, var(--ch-grid) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--ch-grid) 1px, transparent 1px);
   background-size: 56px 56px;
   mask-image: radial-gradient(ellipse 80% 72% at 42% 44%, #000 18%, transparent 78%);
   -webkit-mask-image: radial-gradient(ellipse 80% 72% at 42% 44%, #000 18%, transparent 78%);
@@ -64,9 +135,7 @@
 .chem-hero-vignette {
   position: absolute;
   inset: 0;
-  background:
-    radial-gradient(ellipse at 50% 48%, transparent 58%, rgba(4, 10, 7, 0.62) 100%),
-    linear-gradient(180deg, rgba(8, 16, 11, 0.42) 0%, transparent 15%, transparent 80%, rgba(8, 15, 11, 0.86) 100%);
+  background: var(--ch-vignette);
 }
 
 .chem-hero-inner {
@@ -79,7 +148,7 @@
   max-width: 1280px;
   min-height: calc(100dvh - 64px);
   margin: 0 auto;
-  padding: 48px 32px 110px;
+  padding: 44px 32px 104px;
 }
 
 /* ---------------- 左侧文案 ---------------- */
@@ -92,9 +161,9 @@
   align-items: center;
   gap: 8px;
   padding: 6px 12px;
-  border: 1px solid rgba(182, 240, 60, 0.35);
-  background: rgba(182, 240, 60, 0.07);
-  color: #c9ff5c;
+  border: 1px solid var(--ch-chip-border);
+  background: var(--ch-chip-bg);
+  color: var(--ch-accent);
   font-family: var(--font-mono);
   font-size: 11px;
   letter-spacing: 0.16em;
@@ -105,8 +174,8 @@
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: #b6f03c;
-  box-shadow: 0 0 10px #b6f03c;
+  background: var(--ch-dot);
+  box-shadow: 0 0 10px var(--ch-dot-glow);
   animation: chem-pulse 1.8s ease-in-out infinite;
 }
 
@@ -126,18 +195,24 @@
   font-weight: 800;
   line-height: 1.08;
   letter-spacing: -0.01em;
+  color: var(--ch-fg);
   animation: chem-rise 0.8s 0.05s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .chem-title span {
-  color: #c6ff4a;
-  text-shadow: 0 0 42px rgba(182, 240, 60, 0.38);
+  display: inline-block;
+  background: var(--ch-title-grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  filter: var(--ch-title-glow);
 }
 
-.chem-sub {
+.chem-hero-sub {
   max-width: 54ch;
   margin: 22px 0 0;
-  color: #9fb098;
+  color: var(--ch-sub);
   font-size: 15px;
   line-height: 1.85;
   animation: chem-rise 0.8s 0.12s cubic-bezier(0.22, 1, 0.36, 1) both;
@@ -160,12 +235,12 @@
   font-family: var(--font-mono);
   font-size: 28px;
   font-weight: 700;
-  color: #eef4e6;
+  color: var(--ch-fg);
   line-height: 1;
 }
 
 .chem-stat span {
-  color: #8d9c88;
+  color: var(--ch-mute);
   font-size: 12px;
 }
 
@@ -183,20 +258,20 @@
   gap: 8px;
   height: 46px;
   padding: 0 22px;
-  background: #b6f03c;
-  color: #0b1400;
+  background: linear-gradient(100deg, #0a8a60 0%, #14a87a 100%);
+  color: #ffffff;
   font-size: 14px;
   font-weight: 700;
   letter-spacing: 0.02em;
   text-decoration: none;
-  box-shadow: 0 12px 32px -10px rgba(182, 240, 60, 0.55);
-  transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+  box-shadow: 0 12px 30px -10px rgba(10, 138, 96, 0.55);
+  transition: filter 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 .chem-cta-primary:hover {
-  background: #c9ff5c;
+  filter: brightness(1.06);
   transform: translateY(-1px);
-  box-shadow: 0 16px 38px -10px rgba(182, 240, 60, 0.65);
+  box-shadow: 0 16px 36px -10px rgba(10, 138, 96, 0.62);
 }
 
 .chem-cta-ghost {
@@ -205,17 +280,17 @@
   gap: 8px;
   height: 46px;
   padding: 0 18px;
-  border: 1px solid rgba(238, 244, 230, 0.18);
-  color: #dbe6d2;
+  border: 1px solid var(--ch-ghost-border);
+  color: var(--ch-ghost-fg);
   font-size: 14px;
   text-decoration: none;
   transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease;
 }
 
 .chem-cta-ghost:hover {
-  border-color: rgba(182, 240, 60, 0.55);
-  color: #c6ff4a;
-  background: rgba(182, 240, 60, 0.05);
+  border-color: var(--ch-accent);
+  color: var(--ch-accent);
+  background: var(--ch-ghost-hover-bg);
 }
 
 .chem-reactions {
@@ -228,289 +303,115 @@
 
 .chem-reactions span {
   padding: 5px 9px;
-  border: 1px solid rgba(182, 240, 60, 0.14);
-  background: rgba(255, 255, 255, 0.02);
-  color: #93a78c;
+  border: 1px solid var(--ch-reaction-border);
+  background: var(--ch-reaction-bg);
+  color: var(--ch-reaction-fg);
   font-family: var(--font-mono);
   font-size: 11.5px;
   line-height: 1.4;
   white-space: nowrap;
 }
 
-/* ---------------- 登录卡片 ---------------- */
-.chem-auth-card {
-  position: relative;
+html[data-theme="dark"] .chem-cta-primary {
+  background: #b6f03c;
+  color: #0b1400;
+  box-shadow: 0 12px 32px -10px rgba(182, 240, 60, 0.55);
+}
+
+html[data-theme="dark"] .chem-cta-primary:hover {
+  filter: none;
+  background: #c9ff5c;
+  box-shadow: 0 16px 38px -10px rgba(182, 240, 60, 0.65);
+}
+
+/* ---------------- 右侧：全息投影登录舞台（尺寸适配） ---------------- */
+.chem-holo {
   justify-self: end;
   width: 100%;
-  max-width: 384px;
-  border: 1px solid rgba(182, 240, 60, 0.22);
-  background: linear-gradient(180deg, rgba(17, 27, 19, 0.9) 0%, rgba(8, 14, 10, 0.94) 100%);
-  box-shadow:
-    0 34px 90px -24px rgba(0, 0, 0, 0.85),
-    0 0 0 1px rgba(0, 0, 0, 0.4),
-    inset 0 1px 0 rgba(255, 255, 255, 0.07);
-  backdrop-filter: blur(18px) saturate(1.2);
-  -webkit-backdrop-filter: blur(18px) saturate(1.2);
-  animation: cac-card-in 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+  max-width: 404px;
+  color: var(--holo-text);
 }
 
-@keyframes cac-card-in {
-  from { opacity: 0; transform: translate3d(24px, 16px, 0); }
-  to { opacity: 1; transform: translate3d(0, 0, 0); }
-}
-
-.cac-corner {
-  position: absolute;
-  width: 11px;
-  height: 11px;
-  pointer-events: none;
-}
-
-.cac-corner-tl {
-  top: -1px;
-  left: -1px;
-  border-top: 2px solid #b6f03c;
-  border-left: 2px solid #b6f03c;
-}
-
-.cac-corner-tr {
-  top: -1px;
-  right: -1px;
-  border-top: 2px solid #b6f03c;
-  border-right: 2px solid #b6f03c;
-}
-
-.cac-corner-bl {
-  bottom: -1px;
-  left: -1px;
-  border-bottom: 2px solid #b6f03c;
-  border-left: 2px solid #b6f03c;
-}
-
-.cac-corner-br {
-  right: -1px;
-  bottom: -1px;
-  border-right: 2px solid #b6f03c;
-  border-bottom: 2px solid #b6f03c;
-}
-
-.cac-body {
-  padding: 28px 26px 24px;
-}
-
-.cac-stagger {
-  animation: cac-item-in 0.62s cubic-bezier(0.22, 1, 0.36, 1) both;
-  animation-delay: calc(var(--i, 0) * 66ms + 160ms);
-}
-
-@keyframes cac-item-in {
-  from { opacity: 0; transform: translateY(10px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-.cac-brand {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  color: #c6ff4a;
-  font-size: 12.5px;
-  font-weight: 600;
-  letter-spacing: 0.02em;
-}
-
-.cac-title {
-  margin: 16px 0 0;
-  color: #f2f8ec;
-  font-size: 26px;
-  font-weight: 700;
-  line-height: 1.25;
-  letter-spacing: 0.01em;
-}
-
-.cac-desc {
-  margin: 7px 0 0;
-  color: #8d9c88;
-  font-size: 12.5px;
-  line-height: 1.6;
-}
-
-.cac-field {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  height: 44px;
-  margin-top: 12px;
-  padding: 0 12px;
-  border: 1px solid rgba(238, 244, 230, 0.14);
-  background: rgba(255, 255, 255, 0.03);
-  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
-}
-
-.cac-field:focus-within {
-  border-color: #b6f03c;
-  background: rgba(182, 240, 60, 0.04);
-  box-shadow: 0 0 0 3px rgba(182, 240, 60, 0.12);
-}
-
-.cac-icon {
-  flex: none;
-  color: #7f927a;
-}
-
-.cac-input {
-  flex: 1;
-  min-width: 0;
-  border: 0;
-  outline: 0;
-  background: transparent;
-  color: #eef4e6;
-  font-size: 13.5px;
-}
-
-.cac-input::placeholder {
-  color: #667861;
-}
-
-.cac-agree {
-  display: flex;
-  align-items: flex-start;
-  gap: 8px;
-  margin-top: 14px;
-  color: #93a78c;
-  font-size: 11.5px;
-  line-height: 1.55;
-  cursor: pointer;
-}
-
-.cac-checkbox {
-  width: 15px;
-  height: 15px;
-  margin: 1px 0 0;
-  flex: none;
-  accent-color: #b6f03c;
-  cursor: pointer;
-}
-
-.cac-terms {
-  margin: 0 2px;
-  color: #c6ff4a;
-  font-weight: 600;
-  text-decoration: underline;
-  text-underline-offset: 2px;
-}
-
-.cac-terms:hover {
-  color: #e2ff9a;
-}
-
-.cac-error {
-  display: flex;
-  align-items: flex-start;
-  gap: 6px;
-  margin-top: 11px;
-  padding: 8px 10px;
-  border: 1px solid rgba(255, 107, 107, 0.32);
-  background: rgba(255, 107, 107, 0.09);
-  color: #ffb3b3;
-  font-size: 11.5px;
-  line-height: 1.45;
-}
-
-.cac-error svg {
-  margin-top: 1px;
-  flex: none;
-}
-
-.cac-submit {
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
+.chem-holo .holo-stage {
   width: 100%;
+}
+
+.chem-holo .holo-card {
+  padding: 24px 24px 20px;
+}
+
+.chem-holo .holo-title {
+  font-size: 26px;
+}
+
+.chem-holo .holo-form {
+  margin-top: 18px;
+  gap: 14px;
+}
+
+.chem-holo .holo-input {
+  height: 44px;
+}
+
+.chem-holo .holo-submit {
   height: 46px;
-  margin-top: 14px;
-  overflow: hidden;
-  border: 0;
-  background: linear-gradient(100deg, #d6ff66 0%, #b6f03c 48%, #8fdc23 100%);
-  color: #0b1400;
-  font-size: 15px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-decoration: none;
-  cursor: pointer;
-  box-shadow: 0 10px 26px -10px rgba(182, 240, 60, 0.55);
-  transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
 }
 
-.cac-submit:hover:not(:disabled) {
-  transform: translateY(-1px);
-  filter: brightness(1.05);
-  box-shadow: 0 14px 30px -10px rgba(182, 240, 60, 0.65);
+.chem-holo .holo-foot {
+  margin-top: 16px;
+  padding-top: 14px;
 }
 
-.cac-submit:active:not(:disabled) {
-  transform: translateY(1px);
+.chem-holo .holo-rays {
+  height: 92px;
 }
 
-.cac-submit:disabled {
-  opacity: 0.38;
-  cursor: not-allowed;
-  box-shadow: none;
+.chem-holo .holo-emitter {
+  width: 184px;
+  height: 54px;
+  margin-top: -12px;
 }
 
-.cac-submit-sheen {
-  position: absolute;
-  top: -40%;
-  left: -60%;
-  width: 42%;
-  height: 180%;
-  transform: rotate(22deg);
-  background: linear-gradient(90deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.36) 50%, rgba(255, 255, 255, 0) 100%);
-  animation: cac-sheen 4.2s ease-in-out infinite;
-  pointer-events: none;
+.chem-holo .holo-emitter-halo {
+  width: 156px;
 }
 
-@keyframes cac-sheen {
-  0%, 62% { left: -60%; }
-  100% { left: 130%; }
+.chem-holo .holo-emitter-disc {
+  width: 178px;
+  height: 52px;
 }
 
-.cac-hint {
-  margin: 9px 0 0;
-  text-align: center;
-  color: #7f927a;
-  font-size: 11px;
+.chem-holo .holo-emitter-ring {
+  top: 11px;
+  width: 114px;
+  height: 19px;
 }
 
-.cac-foot {
-  margin-top: 14px;
-  text-align: center;
-  color: #8d9c88;
-  font-size: 12px;
+.chem-holo .holo-emitter-core {
+  top: 14px;
+  width: 76px;
+  height: 12px;
 }
 
-.cac-link,
-.cac-link-btn {
-  color: #c6ff4a;
-  font-weight: 600;
-  text-decoration: none;
-  transition: color 0.2s ease;
+/* 已登录欢迎卡 */
+.chem-welcome {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: 16px;
 }
 
-.cac-link:hover,
-.cac-link-btn:hover {
-  color: #e2ff9a;
-  text-decoration: underline;
-  text-underline-offset: 2px;
+.chem-welcome .holo-desc {
+  margin: 0;
 }
 
-.cac-link-btn {
-  padding: 0;
-  border: 0;
-  background: none;
-  font-size: 12px;
-  cursor: pointer;
+.chem-welcome .holo-submit {
+  margin-top: 4px;
+}
+
+.chem-welcome .holo-foot {
+  margin-top: 2px;
+  padding-top: 14px;
 }
 
 /* ---------------- 底部信息条 ---------------- */
@@ -525,11 +426,11 @@
   justify-content: space-between;
   gap: 16px;
   padding: 12px 32px;
-  border-top: 1px solid rgba(182, 240, 60, 0.16);
-  background: linear-gradient(180deg, rgba(12, 24, 17, 0.35), rgba(10, 19, 14, 0.9));
+  border-top: 1px solid var(--ch-bar-border);
+  background: var(--ch-bar-bg);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
-  color: #8d9c88;
+  color: var(--ch-bar-fg);
   font-size: 12px;
 }
 
@@ -541,7 +442,7 @@
 }
 
 .chb-title {
-  color: #dbe6d2;
+  color: var(--ch-bar-title);
   font-size: 13px;
   font-weight: 600;
   letter-spacing: 0.02em;
@@ -551,11 +452,11 @@
 .chb-divider {
   width: 1px;
   height: 15px;
-  background: rgba(238, 244, 230, 0.16);
+  background: var(--ch-divider);
 }
 
 .chb-desc {
-  color: #8d9c88;
+  color: var(--ch-bar-fg);
 }
 
 .chb-stat {
@@ -563,7 +464,7 @@
 }
 
 .chb-stat b {
-  color: #c6ff4a;
+  color: var(--ch-accent);
   font-family: var(--font-mono);
   font-size: 14px;
 }
@@ -573,8 +474,8 @@
   align-items: center;
   gap: 5px;
   padding: 5px 11px;
-  border: 1px solid rgba(182, 240, 60, 0.32);
-  color: #c6ff4a;
+  border: 1px solid var(--ch-chip-border);
+  color: var(--ch-accent);
   font-weight: 600;
   text-decoration: none;
   white-space: nowrap;
@@ -582,40 +483,58 @@
 }
 
 .chb-more:hover {
-  background: rgba(182, 240, 60, 0.12);
+  background: var(--ch-more-bg);
   transform: translateY(-1px);
 }
 
 /* ---------------- 页首状态下的顶部导航 ---------------- */
 .hero-header {
-  background: rgba(11, 21, 15, 0.55);
-  border-color: rgba(182, 240, 60, 0.16);
+  --hn-bg: rgba(255, 255, 255, 0.72);
+  --hn-border: rgba(10, 138, 96, 0.12);
+  --hn-fg: #143a2c;
+  --hn-sub: #6b8677;
+  --hn-hover: #0a8a60;
+  --hn-cta-bg: #0a8a60;
+  --hn-cta-fg: #ffffff;
+  --hn-cta-hover: #087150;
+  background: var(--hn-bg);
+  border-color: var(--hn-border);
   backdrop-filter: blur(14px) saturate(1.2);
   -webkit-backdrop-filter: blur(14px) saturate(1.2);
 }
 
+html[data-theme="dark"] .hero-header {
+  --hn-bg: rgba(14, 34, 27, 0.62);
+  --hn-border: rgba(182, 240, 60, 0.16);
+  --hn-fg: #e9f5e0;
+  --hn-sub: #93ac9c;
+  --hn-hover: #c6ff4a;
+  --hn-cta-bg: #b6f03c;
+  --hn-cta-fg: #0b1400;
+  --hn-cta-hover: #c9ff5c;
+}
+
 .hero-header .hero-nav-brand,
-.hero-header .hero-nav-link,
-.hero-header .hero-nav-login {
-  color: #e6f0dd;
+.hero-header .hero-nav-link {
+  color: var(--hn-fg);
 }
 
 .hero-header .hero-nav-sub {
-  color: #8fa389;
+  color: var(--hn-sub);
 }
 
-.hero-header .hero-nav-link:hover,
-.hero-header .hero-nav-login:hover {
-  color: #c6ff4a;
+.hero-header .hero-nav-link:hover {
+  color: var(--hn-hover);
 }
 
 .hero-header .hero-nav-cta {
-  background: #b6f03c;
-  color: #0b1400;
+  background: var(--hn-cta-bg);
+  color: var(--hn-cta-fg);
 }
 
 .hero-header .hero-nav-cta:hover {
-  background: #c9ff5c;
+  background: var(--hn-cta-hover);
+  color: var(--hn-cta-fg);
 }
 
 /* ---------------- 响应式 ---------------- */
@@ -627,7 +546,7 @@
   .chem-hero-inner {
     grid-template-columns: 1fr;
     min-height: 0;
-    gap: 26px;
+    gap: 30px;
     padding: 28px 18px 22px;
   }
 
@@ -641,7 +560,7 @@
     font-size: clamp(34px, 8.4vw, 48px);
   }
 
-  .chem-auth-card {
+  .chem-holo {
     justify-self: center;
     max-width: 440px;
   }
@@ -669,7 +588,7 @@
     padding: 5px 9px;
   }
 
-  .chem-sub {
+  .chem-hero-sub {
     margin-top: 16px;
     font-size: 13.5px;
     line-height: 1.75;
@@ -692,24 +611,6 @@
     display: none;
   }
 
-  .cac-body {
-    padding: 22px 18px 18px;
-  }
-
-  .cac-title {
-    margin-top: 12px;
-    font-size: 23px;
-  }
-
-  .cac-field {
-    height: 42px;
-    margin-top: 10px;
-  }
-
-  .cac-submit {
-    height: 44px;
-  }
-
   .chem-hero-bar {
     padding: 9px 14px;
   }
@@ -718,6 +619,76 @@
     font-size: 12px;
     white-space: normal;
   }
+
+  .chem-holo .holo-card {
+    padding: 22px 18px 18px;
+  }
+
+  .chem-holo .holo-title {
+    font-size: 24px;
+  }
+
+  .chem-holo .holo-rays {
+    height: 78px;
+  }
+
+  .chem-holo .holo-emitter {
+    width: 164px;
+    height: 48px;
+    margin-top: -10px;
+  }
+
+  .chem-holo .holo-emitter-disc {
+    width: 158px;
+    height: 46px;
+  }
+
+  .chem-holo .holo-emitter-ring {
+    top: 10px;
+    width: 102px;
+    height: 17px;
+  }
+
+  .chem-holo .holo-emitter-core {
+    top: 12px;
+    width: 68px;
+    height: 11px;
+  }
+}
+
+/* 矮屏桌面：压缩光锥与基座，保证首屏完整 */
+@media (min-width: 1024px) and (max-height: 880px) {
+  .chem-hero-inner {
+    padding-top: 26px;
+    padding-bottom: 90px;
+  }
+
+  .chem-holo .holo-rays {
+    height: 72px;
+  }
+
+  .chem-holo .holo-emitter {
+    height: 46px;
+    margin-top: -10px;
+  }
+
+  .chem-holo .holo-emitter-disc {
+    height: 46px;
+  }
+
+  .chem-holo .holo-card {
+    padding: 22px 24px 18px;
+  }
+
+  .chem-holo .holo-form {
+    margin-top: 14px;
+    gap: 11px;
+  }
+
+  .chem-holo .holo-foot {
+    margin-top: 12px;
+    padding-top: 10px;
+  }
 }
 
 /* ---------------- 减少动态效果 ---------------- */
@@ -725,13 +696,10 @@
   .chem-kicker,
   .chem-kicker-dot,
   .chem-title,
-  .chem-sub,
+  .chem-hero-sub,
   .chem-stats,
   .chem-cta-row,
-  .chem-reactions,
-  .chem-auth-card,
-  .cac-stagger,
-  .cac-submit-sheen {
+  .chem-reactions {
     animation: none !important;
   }
 }

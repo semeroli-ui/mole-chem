@@ -3,64 +3,65 @@
 @import "@fontsource-variable/geist-mono";
 
 /*
-  设计语言：化学实验室 · 暗黑试剂台（默认）
-  新增：浅色主题可切换，通过 <html data-theme="light|dark"> 控制
-  - 单一强调色：暗色 #b6f03c（试剂荧光绿）/ 浅色 #4c7a00
-  - 全站直角体系 + 玻璃仪器质感
+  设计语言：明亮实验室（默认，薄荷白 + 翡翠绿）+ 墨绿夜光暗色
+  - 默认浅色：宽敞明亮、有阳光感，强调色翡翠绿 #0a8a60
+  - 暗色：墨绿底色 #14291f / 面板 #1b3a2b，不再是黑漆漆一片
+  - 通过 <html data-theme="light|dark"> 控制；全站直角体系 + 玻璃仪器质感
   - 数字与公式使用等宽字体 Geist Mono
 */
 
-/* ---------- 暗色主题（默认） ---------- */
+/* ---------- 暗色主题（墨绿夜光，已整体提亮） ---------- */
 :root,
 html[data-theme="dark"] {
   color-scheme: dark;
-  --theme-ink: #0b1410;
-  --theme-panel: #111c16;
-  --theme-panel2: #18271e;
-  --theme-fg: #eef4e6;
-  --theme-dim: #9fb09a;
-  --theme-line: #24362b;
-  --theme-line2: #365040;
+  --theme-ink: #14291f;
+  --theme-panel: #1b3a2b;
+  --theme-panel2: #244a39;
+  --theme-fg: #f1f8ea;
+  --theme-dim: #a9c4b3;
+  --theme-line: #2e5443;
+  --theme-line2: #3f6d59;
   --theme-accent: #b6f03c;
   --theme-accent-hover: #c9ff5c;
   --theme-on-accent: #0b1400;
-  --theme-danger: #ff6b6b;
-  --theme-danger-soft: #ff9c9c;
-  --theme-grid-line: rgba(190, 255, 90, 0.06);
-  --theme-skeleton: #111a13;
-  --theme-skeleton-shine: rgba(200, 255, 140, 0.06);
-  --theme-scroll-track: #080d0a;
-  --theme-scroll-thumb: #24362a;
+  --theme-danger: #ff7b7b;
+  --theme-danger-soft: #ffa6a6;
+  --theme-grid-line: rgba(190, 255, 90, 0.08);
+  --theme-skeleton: #1d3c2e;
+  --theme-skeleton-shine: rgba(200, 255, 140, 0.08);
+  --theme-scroll-track: #102219;
+  --theme-scroll-thumb: #2f5945;
   --theme-selection: rgba(182, 240, 60, 0.25);
   --theme-glow: rgba(182, 240, 60, 0.45);
-  --theme-canvas-soft: rgba(210, 255, 160, 0.065);
-  --theme-canvas-vector: rgba(238, 244, 230, 0.55);
+  --theme-canvas-soft: rgba(210, 255, 160, 0.08);
+  --theme-canvas-vector: rgba(238, 244, 230, 0.6);
 }
 
-/* ---------- 浅色主题 ---------- */
-html[data-theme="light"] {
+/* ---------- 浅色主题（默认：明亮实验室） ---------- */
+html[data-theme="light"],
+:root:not([data-theme="dark"]) {
   color-scheme: light;
-  --theme-ink: #f3f5ee;
+  --theme-ink: #eef7f1;
   --theme-panel: #ffffff;
-  --theme-panel2: #e9eee2;
-  --theme-fg: #14200f;
-  --theme-dim: #5a6a55;
-  --theme-line: #dde4d5;
-  --theme-line2: #c2cdb8;
-  --theme-accent: #4c7a00;
-  --theme-accent-hover: #3d6300;
+  --theme-panel2: #e5f2ea;
+  --theme-fg: #0e2a20;
+  --theme-dim: #55705f;
+  --theme-line: #d6e7dc;
+  --theme-line2: #b4d2c1;
+  --theme-accent: #0a8a60;
+  --theme-accent-hover: #087150;
   --theme-on-accent: #ffffff;
-  --theme-danger: #c0392b;
-  --theme-danger-soft: #a32016;
-  --theme-grid-line: rgba(30, 60, 20, 0.06);
-  --theme-skeleton: #e4eadd;
-  --theme-skeleton-shine: rgba(255, 255, 255, 0.55);
-  --theme-scroll-track: #e9eee3;
-  --theme-scroll-thumb: #b9c6af;
-  --theme-selection: rgba(76, 122, 0, 0.18);
-  --theme-glow: rgba(76, 122, 0, 0.25);
-  --theme-canvas-soft: rgba(20, 32, 15, 0.08);
-  --theme-canvas-vector: rgba(20, 32, 15, 0.5);
+  --theme-danger: #d84a3f;
+  --theme-danger-soft: #b3261e;
+  --theme-grid-line: rgba(12, 95, 68, 0.08);
+  --theme-skeleton: #e2eee6;
+  --theme-skeleton-shine: rgba(255, 255, 255, 0.7);
+  --theme-scroll-track: #e6f1e9;
+  --theme-scroll-thumb: #b5cfbf;
+  --theme-selection: rgba(10, 138, 96, 0.18);
+  --theme-glow: rgba(10, 138, 96, 0.26);
+  --theme-canvas-soft: rgba(12, 80, 58, 0.08);
+  --theme-canvas-vector: rgba(14, 42, 32, 0.5);
 }
 
 @theme inline {

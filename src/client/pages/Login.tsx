@@ -63,7 +63,7 @@ export default function Login() {
   }
 
   return (
-    <div className="holo-page flex min-h-[100dvh] flex-col">
+    <div className="holo-page holo-scope flex min-h-[100dvh] flex-col">
       {/* 背景：网格 + 分子画布 + 极光光斑 + 地面光晕 */}
       <div className="holo-bg" aria-hidden="true">
         <div className="holo-grid" />

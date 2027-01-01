@@ -2,7 +2,13 @@ import { createContext, useCallback, useContext, useEffect, useState, type React
 
 export type Theme = 'dark' | 'light'
 
-const STORAGE_KEY = 'mole-theme'
+// v2：默认主题改为「明亮实验室」，换 key 让旧版存下的 dark 偏好不再强制生效
+const STORAGE_KEY = 'mole-theme-v2'
+
+const META_COLOR: Record<Theme, string> = {
+  light: '#eef7f1',
+  dark: '#14291f',
+}
 
 interface ThemeState {
   theme: Theme
@@ -11,13 +17,13 @@ interface ThemeState {
 }
 
 const ThemeContext = createContext<ThemeState>({
-  theme: 'dark',
+  theme: 'light',
   setTheme: () => {},
   toggle: () => {},
 })
 
 function readInitial(): Theme {
-  if (typeof document === 'undefined') return 'dark'
+  if (typeof document === 'undefined') return 'light'
   const attr = document.documentElement.getAttribute('data-theme')
   if (attr === 'light' || attr === 'dark') return attr
   try {
@@ -26,7 +32,7 @@ function readInitial(): Theme {
   } catch {
     // 忽略隐私模式下的存储异常
   }
-  return 'dark'
+  return 'light'
 }
 
 export function ThemeProvider({ children }: { children: ReactNode }) {
@@ -40,7 +46,7 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
       // 忽略存储异常
     }
     const meta = document.querySelector('meta[name="theme-color"]')
-    if (meta) meta.setAttribute('content', theme === 'dark' ? '#0b1410' : '#f1f5ee')
+    if (meta) meta.setAttribute('content', META_COLOR[theme])
   }, [theme])
 
   const setTheme = useCallback((t: Theme) => setThemeState(t), [])

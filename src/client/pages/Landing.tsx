@@ -113,7 +113,7 @@ export default function Landing() {
 
   return (
     <div className="min-h-[100dvh] bg-ink text-fg">
-      {/* 顶部导航：单行，64px；停在页首时切换为适配暗色实验场景的玻璃态 */}
+      {/* 顶部导航：单行，64px；停在页首时切换为适配页首场景的玻璃态 */}
       <header className={`fixed inset-x-0 top-0 z-50 border-b transition-all duration-300 ${atHero ? 'hero-header' : 'border-line bg-ink/85 backdrop-blur-md'}`}>
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-5 md:px-8">
           <Link to="/" className="flex items-center gap-2.5">
@@ -136,11 +136,6 @@ export default function Landing() {
           </nav>
           <div className="flex items-center gap-3 sm:gap-4">
             <ThemeToggle />
-            {!user && (
-              <Link to="/login" className="hero-nav-login text-sm text-dim transition hover:text-fg">
-                登录
-              </Link>
-            )}
             <Link to={startHref} className="hero-nav-cta bg-accent px-4 py-2 text-sm font-semibold text-on-accent transition hover:bg-accent-hover press">
               开始刷题
             </Link>
@@ -148,7 +143,7 @@ export default function Landing() {
         </div>
       </header>
 
-      {/* 页首：化学实验室动态场景 + 真实可用的登录卡片 */}
+      {/* 页首：化学实验室动态场景 + 全息投影登录卡 */}
       <ChemHero overview={overview} />
 
       {/* Bento 功能网格 */}

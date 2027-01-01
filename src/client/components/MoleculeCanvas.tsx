@@ -134,7 +134,7 @@ export default function MoleculeCanvas({ className = '', accent, density = 26 }:
       c2d.textBaseline = 'middle'
       for (const g of glyphs) {
         c2d.font = `600 ${g.size}px "Geist Mono Variable", ui-monospace, Consolas, monospace`
-        c2d.fillStyle = `rgba(236, 244, 230, 0.075)`
+        c2d.fillStyle = `rgba(${rgb[0]}, ${rgb[1]}, ${rgb[2]}, 0.085)`
         c2d.fillText(g.text, g.x, g.y)
       }
     }
