@@ -49,7 +49,7 @@ const PARTICLES: { left: string; delay: string; duration: string; size: number }
 ]
 
 /**
- * 落地页页首：左侧实验室动画视频 + 右侧文案与全息投影登录舞台
+ * 落地页页首：实验室动画视频 + 全息投影登录舞台并排，文案横栏压在下方
  * - 视频：静音播放、进入视口才播、播完淡出后从头再来；减少动态效果 / 省流量模式只显示封面
  * - 登录框与 /login、/register 共用 login-holo.css：悬浮玻璃卡 + 光锥 + 发光基座
  * - 未登录：直接登录（必须先勾选同意隐私政策与服务条款）或去注册
@@ -213,32 +213,37 @@ export default function ChemHero({ overview }: Props) {
           </div>
         </div>
 
-        {/* 右上：文案 */}
+        {/* 下方：文案横栏（桌面端整条压在视频与全息登录框下面） */}
         <div className="chem-hero-copy">
-          <div className="chem-kicker">
-            <span className="chem-kicker-dot" aria-hidden="true" />
-            MOLE LAB · 高中化学知识点题库
+          <div className="chem-copy-head">
+            <div className="chem-kicker">
+              <span className="chem-kicker-dot" aria-hidden="true" />
+              MOLE LAB · 高中化学知识点题库
+            </div>
+            <h1 className="chem-title">
+              把每个知识点，
+              <br />
+              <span>配成你的答案。</span>
+            </h1>
           </div>
-          <h1 className="chem-title">
-            把每个知识点，
-            <br />
-            <span>配成你的答案。</span>
-          </h1>
-          <p className="chem-hero-sub">
-            从物质的量到有机合成，按教材章节整理知识点卡片与题库：选一个知识点，逐题作答，即时看解析，错题自动收进错题本。
-          </p>
 
-          <div className="chem-cta-row">
-            <Link to={user ? '/app' : '/register'} className="chem-cta-primary">
-              {user ? '进入题库' : '开始刷题'} <ArrowRight size={16} weight="bold" />
-            </Link>
-            <a href="#knowledge" className="chem-cta-ghost">
-              浏览知识点 <ArrowDown size={14} weight="bold" />
-            </a>
+          <div className="chem-copy-side">
+            <p className="chem-hero-sub">
+              从物质的量到有机合成，按教材章节整理知识点卡片与题库：选一个知识点，逐题作答，即时看解析，错题自动收进错题本。
+            </p>
+
+            <div className="chem-cta-row">
+              <Link to={user ? '/app' : '/register'} className="chem-cta-primary">
+                {user ? '进入题库' : '开始刷题'} <ArrowRight size={16} weight="bold" />
+              </Link>
+              <a href="#knowledge" className="chem-cta-ghost">
+                浏览知识点 <ArrowDown size={14} weight="bold" />
+              </a>
+            </div>
           </div>
         </div>
 
-        {/* 右下：全息投影登录舞台（与 /login 共用样式） */}
+        {/* 右侧：全息投影登录舞台（与 /login 共用样式） */}
         <div className="chem-holo holo-scope" role="region" aria-label="登录摩尔化学">
           <div className="holo-stage">
             <section className="holo-card" aria-labelledby="hero-title">
